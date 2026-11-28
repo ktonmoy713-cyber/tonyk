@@ -1,1345 +1,1523 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="en" class="dark scroll-smooth">
 <head>
-  <!-- Basic -->
-  <meta charset="utf-8" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <!-- Mobile Metas -->
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-  <!-- Site Metas -->
-  <meta name="keywords" content="" />
-  <meta name="description" content="" />
-  <meta name="author" content="" />
-  <link rel="shortcut icon" href="images/favicon.png" type="">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TONY — Next-Gen Systems & AI Infrastructure</title>
+  <meta name="description" content="TONY Systems: Autonomous AI Compute, Zero-Trust Cyber Defense, Global Edge Mesh, and Quantum-Ready Storage." />
+  
+  <!-- Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: {
+              950: '#040609',
+              900: '#080C12',
+              850: '#0D131D',
+              800: '#131C2B',
+            },
+            cyan: {
+              400: '#22D3EE',
+              500: '#06B6D4',
+              glow: '#00F5D4',
+            }
+          }
+        }
+      }
+    }
+  </script>
 
-  <title> Feane </title>
+  <style>
+    /* Custom High-Contrast Futuristic Utilities & Subtle Circuit/Grid Patterns */
+    :root {
+      --bg-obsidian: #040609;
+      --accent-cyan: #00F5D4;
+      --accent-blue: #38BDF8;
+    }
 
-  <!-- bootstrap core css -->
-  <link rel="stylesheet" type="text/css" href="css/bootstrap.css" />
+    body {
+      background-color: var(--bg-obsidian);
+      color: #F8FAFC;
+      overflow-x: hidden;
+    }
 
-  <!--owl slider stylesheet -->
-  <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" />
-  <!-- nice select  -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-nice-select/1.1.0/css/nice-select.min.css" integrity="sha512-CruCP+TD3yXzlvvijET8wV5WxxEh5H8P4cmz0RFbKK6FlZ2sYl3AEsKlLPHbniXKSrDdFewhbmBK5skbdsASbQ==" crossorigin="anonymous" />
-  <!-- font awesome style -->
-  <link href="css/font-awesome.min.css" rel="stylesheet" />
+    /* Architectural Blueprint Grid Background */
+    .bg-cyber-grid {
+      background-size: 48px 48px;
+      background-image: 
+        linear-gradient(to right, rgba(34, 211, 238, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(34, 211, 238, 0.045) 1px, transparent 1px);
+    }
 
-  <!-- Custom styles for this template -->
-  <link href="css/style.css" rel="stylesheet" />
-  <!-- responsive style -->
-  <link href="css/responsive.css" rel="stylesheet" />
+    .bg-cyber-dots {
+      background-image: radial-gradient(rgba(0, 245, 212, 0.16) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
 
+    /* Sharp Glassmorphism */
+    .glass-panel {
+      background: rgba(13, 19, 29, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .glass-panel-hover {
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .glass-panel-hover:hover {
+      border-color: rgba(0, 245, 212, 0.45);
+      box-shadow: 0 0 32px -8px rgba(0, 245, 212, 0.25), inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
+      transform: translateY(-2px);
+    }
+
+    /* Neon Text & Glow Effects */
+    .text-gradient-cyan {
+      background: linear-gradient(135deg, #FFFFFF 0%, #A5F3FC 45%, #00F5D4 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .glow-border-cyan {
+      box-shadow: 0 0 20px rgba(0, 245, 212, 0.22);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #040609;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1E293B;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #00F5D4;
+    }
+
+    /* Pulse Keyframe */
+    @keyframes pulse-ring {
+      0% { transform: scale(0.85); opacity: 0.8; }
+      100% { transform: scale(1.8); opacity: 0; }
+    }
+    .animate-pulse-ring {
+      animation: pulse-ring 2.2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+    }
+  </style>
 </head>
+<body class="font-sans antialiased selection:bg-cyan-400 selection:text-obsidian-950 bg-cyber-grid">
 
-<body>
+  <!-- Toast / Message Box Notification System (Replaces alert()) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 pointer-events-none"></div>
 
-  <div class="hero_area">
-    <div class="bg-box">
-      <img src="images/hero-bg.jpg" alt="">
-    </div>
-    <!-- header section strats -->
-    <header class="header_section">
-      <div class="container">
-        <nav class="navbar navbar-expand-lg custom_nav-container ">
-          <a class="navbar-brand" href="index.html">
-            <span>
-              Feane
-            </span>
+  <!-- 1. STICKY GLASSMORPHIC NAVIGATION BAR -->
+  <header class="sticky top-0 z-50 w-full glass-panel border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        
+        <!-- Brand Logo 'TONY' -->
+        <a href="#" class="flex items-center gap-3 group focus:outline-none">
+          <div class="relative w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400 to-blue-600 p-[1px] shadow-lg shadow-cyan-500/20 group-hover:shadow-cyan-400/40 transition-shadow">
+            <div class="w-full h-full bg-obsidian-950 rounded-[11px] flex items-center justify-center">
+              <!-- Geometric TONY Core SVG Emblem -->
+              <svg class="w-6 h-6 text-cyan-400 group-hover:scale-110 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2" stroke-opacity="0.45"/>
+                <path d="M7 8.5H17M12 8.5V17.5" stroke="#00F5D4" stroke-linecap="round"/>
+                <circle cx="12" cy="17.5" r="1.5" fill="#00F5D4"/>
+              </svg>
+            </div>
+          </div>
+          <div class="flex flex-col">
+            <div class="flex items-center gap-2">
+              <span class="font-black text-xl tracking-wider text-white">TONY</span>
+              <span class="text-[10px] font-mono uppercase tracking-widest px-1.5 py-0.5 rounded bg-cyan-400/10 text-cyan-300 border border-cyan-400/30">SYS v4.9</span>
+            </div>
+            <span class="text-[10px] font-mono text-slate-400 tracking-widest hidden sm:block">AUTONOMOUS INFRASTRUCTURE</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-1 lg:gap-2">
+          <a href="#solutions" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-colors">Solutions</a>
+          <a href="#architecture" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-colors">Architecture</a>
+          <a href="#ecosystem" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-colors">Ecosystem</a>
+          <a href="#benchmarks" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-colors">Benchmarks</a>
+          <a href="#sandbox" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-colors">CLI Sandbox</a>
+          <a href="#deploy" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-colors">Deploy</a>
+        </nav>
+
+        <!-- Action Controls -->
+        <div class="flex items-center gap-3">
+          <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="TONY GitHub Repository" class="hidden lg:inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-mono text-slate-300 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 transition-all">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+            <span>GH-Pages Ready</span>
           </a>
 
-          <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-            <span class=""> </span>
+          <button id="open-console-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-cyan-400 text-obsidian-950 hover:bg-cyan-300 active:scale-95 transition-all shadow-lg shadow-cyan-400/25 cursor-pointer">
+            <span class="w-2 h-2 rounded-full bg-obsidian-950 animate-pulse"></span>
+            <span>Launch Console</span>
           </button>
 
-          <div class="collapse navbar-collapse" id="navbarSupportedContent">
-            <ul class="navbar-nav  mx-auto ">
-              <li class="nav-item active">
-                <a class="nav-link" href="index.html">Home <span class="sr-only">(current)</span></a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" href="menu.html">Menu</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" href="about.html">About</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" href="book.html">Book Table</a>
-              </li>
-            </ul>
-            <div class="user_option">
-              <a href="" class="user_link">
-                <i class="fa fa-user" aria-hidden="true"></i>
-              </a>
-              <a class="cart_link" href="#">
-                <svg version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 456.029 456.029" style="enable-background:new 0 0 456.029 456.029;" xml:space="preserve">
-                  <g>
-                    <g>
-                      <path d="M345.6,338.862c-29.184,0-53.248,23.552-53.248,53.248c0,29.184,23.552,53.248,53.248,53.248
-                   c29.184,0,53.248-23.552,53.248-53.248C398.336,362.926,374.784,338.862,345.6,338.862z" />
-                    </g>
-                  </g>
-                  <g>
-                    <g>
-                      <path d="M439.296,84.91c-1.024,0-2.56-0.512-4.096-0.512H112.64l-5.12-34.304C104.448,27.566,84.992,10.67,61.952,10.67H20.48
-                   C9.216,10.67,0,19.886,0,31.15c0,11.264,9.216,20.48,20.48,20.48h41.472c2.56,0,4.608,2.048,5.12,4.608l31.744,216.064
-                   c4.096,27.136,27.648,47.616,55.296,47.616h212.992c26.624,0,49.664-18.944,55.296-45.056l33.28-166.4
-                   C457.728,97.71,450.56,86.958,439.296,84.91z" />
-                    </g>
-                  </g>
-                  <g>
-                    <g>
-                      <path d="M215.04,389.55c-1.024-28.16-24.576-50.688-52.736-50.688c-29.696,1.536-52.224,26.112-51.2,55.296
-                   c1.024,28.16,24.064,50.688,52.224,50.688h1.024C193.536,443.31,216.576,418.734,215.04,389.55z" />
-                    </g>
-                  </g>
-                  <g>
-                  </g>
-                  <g>
-                  </g>
-                  <g>
-                  </g>
-                  <g>
-                  </g>
-                  <g>
-                  </g>
-                  <g>
-                  </g>
-                  <g>
-                  </g>
-                  <g>
-                  </g>
-                  <g>
-                  </g>
-                  <g>
-                  </g>
-                  <g>
-                  </g>
-                  <g>
-                  </g>
-                  <g>
-                  </g>
-                  <g>
-                  </g>
-                  <g>
-                  </g>
-                </svg>
-              </a>
-              <form class="form-inline">
-                <button class="btn  my-2 my-sm-0 nav_search-btn" type="submit">
-                  <i class="fa fa-search" aria-hidden="true"></i>
-                </button>
-              </form>
-              <a href="" class="order_online">
-                Order Online
-              </a>
-            </div>
-          </div>
-        </nav>
-      </div>
-    </header>
-    <!-- end header section -->
-    <!-- slider section -->
-    <section class="slider_section ">
-      <div id="customCarousel1" class="carousel slide" data-ride="carousel">
-        <div class="carousel-inner">
-          <div class="carousel-item active">
-            <div class="container ">
-              <div class="row">
-                <div class="col-md-7 col-lg-6 ">
-                  <div class="detail-box">
-                    <h1>
-                      Fast Food Restaurant
-                    </h1>
-                    <p>
-                      Doloremque, itaque aperiam facilis rerum, commodi, temporibus sapiente ad mollitia laborum quam quisquam esse error unde. Tempora ex doloremque, labore, sunt repellat dolore, iste magni quos nihil ducimus libero ipsam.
-                    </p>
-                    <div class="btn-box">
-                      <a href="" class="btn1">
-                        Order Now
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="carousel-item ">
-            <div class="container ">
-              <div class="row">
-                <div class="col-md-7 col-lg-6 ">
-                  <div class="detail-box">
-                    <h1>
-                      Fast Food Restaurant
-                    </h1>
-                    <p>
-                      Doloremque, itaque aperiam facilis rerum, commodi, temporibus sapiente ad mollitia laborum quam quisquam esse error unde. Tempora ex doloremque, labore, sunt repellat dolore, iste magni quos nihil ducimus libero ipsam.
-                    </p>
-                    <div class="btn-box">
-                      <a href="" class="btn1">
-                        Order Now
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="carousel-item">
-            <div class="container ">
-              <div class="row">
-                <div class="col-md-7 col-lg-6 ">
-                  <div class="detail-box">
-                    <h1>
-                      Fast Food Restaurant
-                    </h1>
-                    <p>
-                      Doloremque, itaque aperiam facilis rerum, commodi, temporibus sapiente ad mollitia laborum quam quisquam esse error unde. Tempora ex doloremque, labore, sunt repellat dolore, iste magni quos nihil ducimus libero ipsam.
-                    </p>
-                    <div class="btn-box">
-                      <a href="" class="btn1">
-                        Order Now
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="container">
-          <ol class="carousel-indicators">
-            <li data-target="#customCarousel1" data-slide-to="0" class="active"></li>
-            <li data-target="#customCarousel1" data-slide-to="1"></li>
-            <li data-target="#customCarousel1" data-slide-to="2"></li>
-          </ol>
-        </div>
-      </div>
-
-    </section>
-    <!-- end slider section -->
-  </div>
-
-  <!-- offer section -->
-
-  <section class="offer_section layout_padding-bottom">
-    <div class="offer_container">
-      <div class="container ">
-        <div class="row">
-          <div class="col-md-6  ">
-            <div class="box ">
-              <div class="img-box">
-                <img src="images/o1.jpg" alt="">
-              </div>
-              <div class="detail-box">
-                <h5>
-                  Tasty Thursdays
-                </h5>
-                <h6>
-                  <span>20%</span> Off
-                </h6>
-                <a href="">
-                  Order Now <svg version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 456.029 456.029" style="enable-background:new 0 0 456.029 456.029;" xml:space="preserve">
-                    <g>
-                      <g>
-                        <path d="M345.6,338.862c-29.184,0-53.248,23.552-53.248,53.248c0,29.184,23.552,53.248,53.248,53.248
-                     c29.184,0,53.248-23.552,53.248-53.248C398.336,362.926,374.784,338.862,345.6,338.862z" />
-                      </g>
-                    </g>
-                    <g>
-                      <g>
-                        <path d="M439.296,84.91c-1.024,0-2.56-0.512-4.096-0.512H112.64l-5.12-34.304C104.448,27.566,84.992,10.67,61.952,10.67H20.48
-                     C9.216,10.67,0,19.886,0,31.15c0,11.264,9.216,20.48,20.48,20.48h41.472c2.56,0,4.608,2.048,5.12,4.608l31.744,216.064
-                     c4.096,27.136,27.648,47.616,55.296,47.616h212.992c26.624,0,49.664-18.944,55.296-45.056l33.28-166.4
-                     C457.728,97.71,450.56,86.958,439.296,84.91z" />
-                      </g>
-                    </g>
-                    <g>
-                      <g>
-                        <path d="M215.04,389.55c-1.024-28.16-24.576-50.688-52.736-50.688c-29.696,1.536-52.224,26.112-51.2,55.296
-                     c1.024,28.16,24.064,50.688,52.224,50.688h1.024C193.536,443.31,216.576,418.734,215.04,389.55z" />
-                      </g>
-                    </g>
-                    <g>
-                    </g>
-                    <g>
-                    </g>
-                    <g>
-                    </g>
-                    <g>
-                    </g>
-                    <g>
-                    </g>
-                    <g>
-                    </g>
-                    <g>
-                    </g>
-                    <g>
-                    </g>
-                    <g>
-                    </g>
-                    <g>
-                    </g>
-                    <g>
-                    </g>
-                    <g>
-                    </g>
-                    <g>
-                    </g>
-                    <g>
-                    </g>
-                    <g>
-                    </g>
-                  </svg>
-                </a>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-6  ">
-            <div class="box ">
-              <div class="img-box">
-                <img src="images/o2.jpg" alt="">
-              </div>
-              <div class="detail-box">
-                <h5>
-                  Pizza Days
-                </h5>
-                <h6>
-                  <span>15%</span> Off
-                </h6>
-                <a href="">
-                  Order Now <svg version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 456.029 456.029" style="enable-background:new 0 0 456.029 456.029;" xml:space="preserve">
-                    <g>
-                      <g>
-                        <path d="M345.6,338.862c-29.184,0-53.248,23.552-53.248,53.248c0,29.184,23.552,53.248,53.248,53.248
-                     c29.184,0,53.248-23.552,53.248-53.248C398.336,362.926,374.784,338.862,345.6,338.862z" />
-                      </g>
-                    </g>
-                    <g>
-                      <g>
-                        <path d="M439.296,84.91c-1.024,0-2.56-0.512-4.096-0.512H112.64l-5.12-34.304C104.448,27.566,84.992,10.67,61.952,10.67H20.48
-                     C9.216,10.67,0,19.886,0,31.15c0,11.264,9.216,20.48,20.48,20.48h41.472c2.56,0,4.608,2.048,5.12,4.608l31.744,216.064
-                     c4.096,27.136,27.648,47.616,55.296,47.616h212.992c26.624,0,49.664-18.944,55.296-45.056l33.28-166.4
-                     C457.728,97.71,450.56,86.958,439.296,84.91z" />
-                      </g>
-                    </g>
-                    <g>
-                      <g>
-                        <path d="M215.04,389.55c-1.024-28.16-24.576-50.688-52.736-50.688c-29.696,1.536-52.224,26.112-51.2,55.296
-                     c1.024,28.16,24.064,50.688,52.224,50.688h1.024C193.536,443.31,216.576,418.734,215.04,389.55z" />
-                      </g>
-                    </g>
-                    <g>
-                    </g>
-                    <g>
-                    </g>
-                    <g>
-                    </g>
-                    <g>
-                    </g>
-                    <g>
-                    </g>
-                    <g>
-                    </g>
-                    <g>
-                    </g>
-                    <g>
-                    </g>
-                    <g>
-                    </g>
-                    <g>
-                    </g>
-                    <g>
-                    </g>
-                    <g>
-                    </g>
-                    <g>
-                    </g>
-                    <g>
-                    </g>
-                    <g>
-                    </g>
-                  </svg>
-                </a>
-              </div>
-            </div>
-          </div>
+          <!-- Mobile Menu Button -->
+          <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl bg-white/5 border border-white/10 text-slate-300 hover:text-white">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
         </div>
       </div>
     </div>
-  </section>
 
-  <!-- end offer section -->
-
-  <!-- food section -->
-
-  <section class="food_section layout_padding-bottom">
-    <div class="container">
-      <div class="heading_container heading_center">
-        <h2>
-          Our Menu
-        </h2>
-      </div>
-
-      <ul class="filters_menu">
-        <li class="active" data-filter="*">All</li>
-        <li data-filter=".burger">Burger</li>
-        <li data-filter=".pizza">Pizza</li>
-        <li data-filter=".pasta">Pasta</li>
-        <li data-filter=".fries">Fries</li>
-      </ul>
-
-      <div class="filters-content">
-        <div class="row grid">
-          <div class="col-sm-6 col-lg-4 all pizza">
-            <div class="box">
-              <div>
-                <div class="img-box">
-                  <img src="images/f1.png" alt="">
-                </div>
-                <div class="detail-box">
-                  <h5>
-                    Delicious Pizza
-                  </h5>
-                  <p>
-                    Veniam debitis quaerat officiis quasi cupiditate quo, quisquam velit, magnam voluptatem repellendus sed eaque
-                  </p>
-                  <div class="options">
-                    <h6>
-                      $20
-                    </h6>
-                    <a href="">
-                      <svg version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 456.029 456.029" style="enable-background:new 0 0 456.029 456.029;" xml:space="preserve">
-                        <g>
-                          <g>
-                            <path d="M345.6,338.862c-29.184,0-53.248,23.552-53.248,53.248c0,29.184,23.552,53.248,53.248,53.248
-                         c29.184,0,53.248-23.552,53.248-53.248C398.336,362.926,374.784,338.862,345.6,338.862z" />
-                          </g>
-                        </g>
-                        <g>
-                          <g>
-                            <path d="M439.296,84.91c-1.024,0-2.56-0.512-4.096-0.512H112.64l-5.12-34.304C104.448,27.566,84.992,10.67,61.952,10.67H20.48
-                         C9.216,10.67,0,19.886,0,31.15c0,11.264,9.216,20.48,20.48,20.48h41.472c2.56,0,4.608,2.048,5.12,4.608l31.744,216.064
-                         c4.096,27.136,27.648,47.616,55.296,47.616h212.992c26.624,0,49.664-18.944,55.296-45.056l33.28-166.4
-                         C457.728,97.71,450.56,86.958,439.296,84.91z" />
-                          </g>
-                        </g>
-                        <g>
-                          <g>
-                            <path d="M215.04,389.55c-1.024-28.16-24.576-50.688-52.736-50.688c-29.696,1.536-52.224,26.112-51.2,55.296
-                         c1.024,28.16,24.064,50.688,52.224,50.688h1.024C193.536,443.31,216.576,418.734,215.04,389.55z" />
-                          </g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                      </svg>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="col-sm-6 col-lg-4 all burger">
-            <div class="box">
-              <div>
-                <div class="img-box">
-                  <img src="images/f2.png" alt="">
-                </div>
-                <div class="detail-box">
-                  <h5>
-                    Delicious Burger
-                  </h5>
-                  <p>
-                    Veniam debitis quaerat officiis quasi cupiditate quo, quisquam velit, magnam voluptatem repellendus sed eaque
-                  </p>
-                  <div class="options">
-                    <h6>
-                      $15
-                    </h6>
-                    <a href="">
-                      <svg version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 456.029 456.029" style="enable-background:new 0 0 456.029 456.029;" xml:space="preserve">
-                        <g>
-                          <g>
-                            <path d="M345.6,338.862c-29.184,0-53.248,23.552-53.248,53.248c0,29.184,23.552,53.248,53.248,53.248
-                         c29.184,0,53.248-23.552,53.248-53.248C398.336,362.926,374.784,338.862,345.6,338.862z" />
-                          </g>
-                        </g>
-                        <g>
-                          <g>
-                            <path d="M439.296,84.91c-1.024,0-2.56-0.512-4.096-0.512H112.64l-5.12-34.304C104.448,27.566,84.992,10.67,61.952,10.67H20.48
-                         C9.216,10.67,0,19.886,0,31.15c0,11.264,9.216,20.48,20.48,20.48h41.472c2.56,0,4.608,2.048,5.12,4.608l31.744,216.064
-                         c4.096,27.136,27.648,47.616,55.296,47.616h212.992c26.624,0,49.664-18.944,55.296-45.056l33.28-166.4
-                         C457.728,97.71,450.56,86.958,439.296,84.91z" />
-                          </g>
-                        </g>
-                        <g>
-                          <g>
-                            <path d="M215.04,389.55c-1.024-28.16-24.576-50.688-52.736-50.688c-29.696,1.536-52.224,26.112-51.2,55.296
-                         c1.024,28.16,24.064,50.688,52.224,50.688h1.024C193.536,443.31,216.576,418.734,215.04,389.55z" />
-                          </g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                      </svg>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="col-sm-6 col-lg-4 all pizza">
-            <div class="box">
-              <div>
-                <div class="img-box">
-                  <img src="images/f3.png" alt="">
-                </div>
-                <div class="detail-box">
-                  <h5>
-                    Delicious Pizza
-                  </h5>
-                  <p>
-                    Veniam debitis quaerat officiis quasi cupiditate quo, quisquam velit, magnam voluptatem repellendus sed eaque
-                  </p>
-                  <div class="options">
-                    <h6>
-                      $17
-                    </h6>
-                    <a href="">
-                      <svg version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 456.029 456.029" style="enable-background:new 0 0 456.029 456.029;" xml:space="preserve">
-                        <g>
-                          <g>
-                            <path d="M345.6,338.862c-29.184,0-53.248,23.552-53.248,53.248c0,29.184,23.552,53.248,53.248,53.248
-                         c29.184,0,53.248-23.552,53.248-53.248C398.336,362.926,374.784,338.862,345.6,338.862z" />
-                          </g>
-                        </g>
-                        <g>
-                          <g>
-                            <path d="M439.296,84.91c-1.024,0-2.56-0.512-4.096-0.512H112.64l-5.12-34.304C104.448,27.566,84.992,10.67,61.952,10.67H20.48
-                         C9.216,10.67,0,19.886,0,31.15c0,11.264,9.216,20.48,20.48,20.48h41.472c2.56,0,4.608,2.048,5.12,4.608l31.744,216.064
-                         c4.096,27.136,27.648,47.616,55.296,47.616h212.992c26.624,0,49.664-18.944,55.296-45.056l33.28-166.4
-                         C457.728,97.71,450.56,86.958,439.296,84.91z" />
-                          </g>
-                        </g>
-                        <g>
-                          <g>
-                            <path d="M215.04,389.55c-1.024-28.16-24.576-50.688-52.736-50.688c-29.696,1.536-52.224,26.112-51.2,55.296
-                         c1.024,28.16,24.064,50.688,52.224,50.688h1.024C193.536,443.31,216.576,418.734,215.04,389.55z" />
-                          </g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                      </svg>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="col-sm-6 col-lg-4 all pasta">
-            <div class="box">
-              <div>
-                <div class="img-box">
-                  <img src="images/f4.png" alt="">
-                </div>
-                <div class="detail-box">
-                  <h5>
-                    Delicious Pasta
-                  </h5>
-                  <p>
-                    Veniam debitis quaerat officiis quasi cupiditate quo, quisquam velit, magnam voluptatem repellendus sed eaque
-                  </p>
-                  <div class="options">
-                    <h6>
-                      $18
-                    </h6>
-                    <a href="">
-                      <svg version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 456.029 456.029" style="enable-background:new 0 0 456.029 456.029;" xml:space="preserve">
-                        <g>
-                          <g>
-                            <path d="M345.6,338.862c-29.184,0-53.248,23.552-53.248,53.248c0,29.184,23.552,53.248,53.248,53.248
-                         c29.184,0,53.248-23.552,53.248-53.248C398.336,362.926,374.784,338.862,345.6,338.862z" />
-                          </g>
-                        </g>
-                        <g>
-                          <g>
-                            <path d="M439.296,84.91c-1.024,0-2.56-0.512-4.096-0.512H112.64l-5.12-34.304C104.448,27.566,84.992,10.67,61.952,10.67H20.48
-                         C9.216,10.67,0,19.886,0,31.15c0,11.264,9.216,20.48,20.48,20.48h41.472c2.56,0,4.608,2.048,5.12,4.608l31.744,216.064
-                         c4.096,27.136,27.648,47.616,55.296,47.616h212.992c26.624,0,49.664-18.944,55.296-45.056l33.28-166.4
-                         C457.728,97.71,450.56,86.958,439.296,84.91z" />
-                          </g>
-                        </g>
-                        <g>
-                          <g>
-                            <path d="M215.04,389.55c-1.024-28.16-24.576-50.688-52.736-50.688c-29.696,1.536-52.224,26.112-51.2,55.296
-                         c1.024,28.16,24.064,50.688,52.224,50.688h1.024C193.536,443.31,216.576,418.734,215.04,389.55z" />
-                          </g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                      </svg>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="col-sm-6 col-lg-4 all fries">
-            <div class="box">
-              <div>
-                <div class="img-box">
-                  <img src="images/f5.png" alt="">
-                </div>
-                <div class="detail-box">
-                  <h5>
-                    French Fries
-                  </h5>
-                  <p>
-                    Veniam debitis quaerat officiis quasi cupiditate quo, quisquam velit, magnam voluptatem repellendus sed eaque
-                  </p>
-                  <div class="options">
-                    <h6>
-                      $10
-                    </h6>
-                    <a href="">
-                      <svg version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 456.029 456.029" style="enable-background:new 0 0 456.029 456.029;" xml:space="preserve">
-                        <g>
-                          <g>
-                            <path d="M345.6,338.862c-29.184,0-53.248,23.552-53.248,53.248c0,29.184,23.552,53.248,53.248,53.248
-                         c29.184,0,53.248-23.552,53.248-53.248C398.336,362.926,374.784,338.862,345.6,338.862z" />
-                          </g>
-                        </g>
-                        <g>
-                          <g>
-                            <path d="M439.296,84.91c-1.024,0-2.56-0.512-4.096-0.512H112.64l-5.12-34.304C104.448,27.566,84.992,10.67,61.952,10.67H20.48
-                         C9.216,10.67,0,19.886,0,31.15c0,11.264,9.216,20.48,20.48,20.48h41.472c2.56,0,4.608,2.048,5.12,4.608l31.744,216.064
-                         c4.096,27.136,27.648,47.616,55.296,47.616h212.992c26.624,0,49.664-18.944,55.296-45.056l33.28-166.4
-                         C457.728,97.71,450.56,86.958,439.296,84.91z" />
-                          </g>
-                        </g>
-                        <g>
-                          <g>
-                            <path d="M215.04,389.55c-1.024-28.16-24.576-50.688-52.736-50.688c-29.696,1.536-52.224,26.112-51.2,55.296
-                         c1.024,28.16,24.064,50.688,52.224,50.688h1.024C193.536,443.31,216.576,418.734,215.04,389.55z" />
-                          </g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                      </svg>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="col-sm-6 col-lg-4 all pizza">
-            <div class="box">
-              <div>
-                <div class="img-box">
-                  <img src="images/f6.png" alt="">
-                </div>
-                <div class="detail-box">
-                  <h5>
-                    Delicious Pizza
-                  </h5>
-                  <p>
-                    Veniam debitis quaerat officiis quasi cupiditate quo, quisquam velit, magnam voluptatem repellendus sed eaque
-                  </p>
-                  <div class="options">
-                    <h6>
-                      $15
-                    </h6>
-                    <a href="">
-                      <svg version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 456.029 456.029" style="enable-background:new 0 0 456.029 456.029;" xml:space="preserve">
-                        <g>
-                          <g>
-                            <path d="M345.6,338.862c-29.184,0-53.248,23.552-53.248,53.248c0,29.184,23.552,53.248,53.248,53.248
-                         c29.184,0,53.248-23.552,53.248-53.248C398.336,362.926,374.784,338.862,345.6,338.862z" />
-                          </g>
-                        </g>
-                        <g>
-                          <g>
-                            <path d="M439.296,84.91c-1.024,0-2.56-0.512-4.096-0.512H112.64l-5.12-34.304C104.448,27.566,84.992,10.67,61.952,10.67H20.48
-                         C9.216,10.67,0,19.886,0,31.15c0,11.264,9.216,20.48,20.48,20.48h41.472c2.56,0,4.608,2.048,5.12,4.608l31.744,216.064
-                         c4.096,27.136,27.648,47.616,55.296,47.616h212.992c26.624,0,49.664-18.944,55.296-45.056l33.28-166.4
-                         C457.728,97.71,450.56,86.958,439.296,84.91z" />
-                          </g>
-                        </g>
-                        <g>
-                          <g>
-                            <path d="M215.04,389.55c-1.024-28.16-24.576-50.688-52.736-50.688c-29.696,1.536-52.224,26.112-51.2,55.296
-                         c1.024,28.16,24.064,50.688,52.224,50.688h1.024C193.536,443.31,216.576,418.734,215.04,389.55z" />
-                          </g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                      </svg>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="col-sm-6 col-lg-4 all burger">
-            <div class="box">
-              <div>
-                <div class="img-box">
-                  <img src="images/f7.png" alt="">
-                </div>
-                <div class="detail-box">
-                  <h5>
-                    Tasty Burger
-                  </h5>
-                  <p>
-                    Veniam debitis quaerat officiis quasi cupiditate quo, quisquam velit, magnam voluptatem repellendus sed eaque
-                  </p>
-                  <div class="options">
-                    <h6>
-                      $12
-                    </h6>
-                    <a href="">
-                      <svg version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 456.029 456.029" style="enable-background:new 0 0 456.029 456.029;" xml:space="preserve">
-                        <g>
-                          <g>
-                            <path d="M345.6,338.862c-29.184,0-53.248,23.552-53.248,53.248c0,29.184,23.552,53.248,53.248,53.248
-                         c29.184,0,53.248-23.552,53.248-53.248C398.336,362.926,374.784,338.862,345.6,338.862z" />
-                          </g>
-                        </g>
-                        <g>
-                          <g>
-                            <path d="M439.296,84.91c-1.024,0-2.56-0.512-4.096-0.512H112.64l-5.12-34.304C104.448,27.566,84.992,10.67,61.952,10.67H20.48
-                         C9.216,10.67,0,19.886,0,31.15c0,11.264,9.216,20.48,20.48,20.48h41.472c2.56,0,4.608,2.048,5.12,4.608l31.744,216.064
-                         c4.096,27.136,27.648,47.616,55.296,47.616h212.992c26.624,0,49.664-18.944,55.296-45.056l33.28-166.4
-                         C457.728,97.71,450.56,86.958,439.296,84.91z" />
-                          </g>
-                        </g>
-                        <g>
-                          <g>
-                            <path d="M215.04,389.55c-1.024-28.16-24.576-50.688-52.736-50.688c-29.696,1.536-52.224,26.112-51.2,55.296
-                         c1.024,28.16,24.064,50.688,52.224,50.688h1.024C193.536,443.31,216.576,418.734,215.04,389.55z" />
-                          </g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                      </svg>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="col-sm-6 col-lg-4 all burger">
-            <div class="box">
-              <div>
-                <div class="img-box">
-                  <img src="images/f8.png" alt="">
-                </div>
-                <div class="detail-box">
-                  <h5>
-                    Tasty Burger
-                  </h5>
-                  <p>
-                    Veniam debitis quaerat officiis quasi cupiditate quo, quisquam velit, magnam voluptatem repellendus sed eaque
-                  </p>
-                  <div class="options">
-                    <h6>
-                      $14
-                    </h6>
-                    <a href="">
-                      <svg version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 456.029 456.029" style="enable-background:new 0 0 456.029 456.029;" xml:space="preserve">
-                        <g>
-                          <g>
-                            <path d="M345.6,338.862c-29.184,0-53.248,23.552-53.248,53.248c0,29.184,23.552,53.248,53.248,53.248
-                         c29.184,0,53.248-23.552,53.248-53.248C398.336,362.926,374.784,338.862,345.6,338.862z" />
-                          </g>
-                        </g>
-                        <g>
-                          <g>
-                            <path d="M439.296,84.91c-1.024,0-2.56-0.512-4.096-0.512H112.64l-5.12-34.304C104.448,27.566,84.992,10.67,61.952,10.67H20.48
-                         C9.216,10.67,0,19.886,0,31.15c0,11.264,9.216,20.48,20.48,20.48h41.472c2.56,0,4.608,2.048,5.12,4.608l31.744,216.064
-                         c4.096,27.136,27.648,47.616,55.296,47.616h212.992c26.624,0,49.664-18.944,55.296-45.056l33.28-166.4
-                         C457.728,97.71,450.56,86.958,439.296,84.91z" />
-                          </g>
-                        </g>
-                        <g>
-                          <g>
-                            <path d="M215.04,389.55c-1.024-28.16-24.576-50.688-52.736-50.688c-29.696,1.536-52.224,26.112-51.2,55.296
-                         c1.024,28.16,24.064,50.688,52.224,50.688h1.024C193.536,443.31,216.576,418.734,215.04,389.55z" />
-                          </g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                      </svg>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="col-sm-6 col-lg-4 all pasta">
-            <div class="box">
-              <div>
-                <div class="img-box">
-                  <img src="images/f9.png" alt="">
-                </div>
-                <div class="detail-box">
-                  <h5>
-                    Delicious Pasta
-                  </h5>
-                  <p>
-                    Veniam debitis quaerat officiis quasi cupiditate quo, quisquam velit, magnam voluptatem repellendus sed eaque
-                  </p>
-                  <div class="options">
-                    <h6>
-                      $10
-                    </h6>
-                    <a href="">
-                      <svg version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 456.029 456.029" style="enable-background:new 0 0 456.029 456.029;" xml:space="preserve">
-                        <g>
-                          <g>
-                            <path d="M345.6,338.862c-29.184,0-53.248,23.552-53.248,53.248c0,29.184,23.552,53.248,53.248,53.248
-                         c29.184,0,53.248-23.552,53.248-53.248C398.336,362.926,374.784,338.862,345.6,338.862z" />
-                          </g>
-                        </g>
-                        <g>
-                          <g>
-                            <path d="M439.296,84.91c-1.024,0-2.56-0.512-4.096-0.512H112.64l-5.12-34.304C104.448,27.566,84.992,10.67,61.952,10.67H20.48
-                         C9.216,10.67,0,19.886,0,31.15c0,11.264,9.216,20.48,20.48,20.48h41.472c2.56,0,4.608,2.048,5.12,4.608l31.744,216.064
-                         c4.096,27.136,27.648,47.616,55.296,47.616h212.992c26.624,0,49.664-18.944,55.296-45.056l33.28-166.4
-                         C457.728,97.71,450.56,86.958,439.296,84.91z" />
-                          </g>
-                        </g>
-                        <g>
-                          <g>
-                            <path d="M215.04,389.55c-1.024-28.16-24.576-50.688-52.736-50.688c-29.696,1.536-52.224,26.112-51.2,55.296
-                         c1.024,28.16,24.064,50.688,52.224,50.688h1.024C193.536,443.31,216.576,418.734,215.04,389.55z" />
-                          </g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                        <g>
-                        </g>
-                      </svg>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="btn-box">
-        <a href="">
-          View More
-        </a>
-      </div>
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-white/10 bg-obsidian-950/95 backdrop-blur-xl px-4 pt-3 pb-5 space-y-1">
+      <a href="#solutions" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/5">Solutions</a>
+      <a href="#architecture" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/5">Architecture</a>
+      <a href="#ecosystem" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/5">Ecosystem</a>
+      <a href="#benchmarks" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/5">Benchmarks</a>
+      <a href="#sandbox" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/5">CLI Sandbox</a>
+      <a href="#deploy" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/5">Deploy / Contact</a>
     </div>
-  </section>
+  </header>
 
-  <!-- end food section -->
+  <!-- 2. HERO SECTION WITH LIVE STATUS TICKER & INTERACTIVE CANVAS TECH CORE -->
+  <section class="relative pt-10 pb-20 lg:pt-16 lg:pb-28 overflow-hidden">
+    <!-- Ambient Radial Glows -->
+    <div class="pointer-events-none absolute -top-24 left-1/4 w-96 h-96 bg-cyan-500/15 rounded-full blur-[130px]"></div>
+    <div class="pointer-events-none absolute top-40 right-10 w-80 h-80 bg-blue-600/15 rounded-full blur-[120px]"></div>
 
-  <!-- about section -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      
+      <!-- Interactive Live Status Ticker Bar -->
+      <div class="mb-8 inline-flex flex-wrap items-center gap-3 px-4 py-2 rounded-2xl glass-panel border border-cyan-400/25 max-w-full">
+        <span class="relative flex h-2.5 w-2.5">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
+        </span>
+        <span class="text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold">ALL CLUSTERS NOMINAL</span>
+        <span class="text-slate-600 hidden sm:inline">|</span>
+        <span id="live-ticker-text" class="text-xs font-mono text-slate-300 truncate">GLOBAL MESH: 312 POPs ACTIVE • P99 LATENCY 1.42ms • 99.9994% UPTIME</span>
+        <button id="cycle-ticker-btn" type="button" class="ml-auto text-[11px] font-mono text-cyan-400 hover:text-cyan-300 underline underline-offset-2 cursor-pointer">
+          Next Feed →
+        </button>
+      </div>
 
-  <section class="about_section layout_padding">
-    <div class="container  ">
-
-      <div class="row">
-        <div class="col-md-6 ">
-          <div class="img-box">
-            <img src="images/about-img.png" alt="">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        
+        <!-- Left Column: Bold Typography & Primary CTAs -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-mono text-cyan-300">
+            <span>KERNEL RELEASE 2026.11</span>
+            <span class="text-slate-500">•</span>
+            <span>ZERO-DEPENDENCY STATIC READY</span>
           </div>
-        </div>
-        <div class="col-md-6">
-          <div class="detail-box">
-            <div class="heading_container">
-              <h2>
-                We Are Feane
-              </h2>
-            </div>
-            <p>
-              There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration
-              in some form, by injected humour, or randomised words which don't look even slightly believable. If you
-              are going to use a passage of Lorem Ipsum, you need to be sure there isn't anything embarrassing hidden in
-              the middle of text. All
-            </p>
-            <a href="">
-              Read More
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl xl:text-[64px] font-black tracking-tight leading-[1.06]">
+            <span class="text-white">TONY — </span>
+            <span class="text-gradient-cyan">Next-Gen Systems &amp; AI Infrastructure</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed font-normal">
+            Sub-millisecond distributed neural compute, post-quantum cryptographic fabrics, and autonomous edge orchestration engineered for planet-scale workloads.
+          </p>
+
+          <!-- Primary CTA Buttons -->
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="#sandbox" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl text-sm font-bold bg-cyan-400 text-obsidian-950 hover:bg-cyan-300 transition-all shadow-xl shadow-cyan-400/20">
+              <span>Initialize TONY CLI</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+            </a>
+            <a href="#architecture" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl text-sm font-semibold text-white glass-panel hover:border-cyan-400/50 transition-all">
+              <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+              <span>Inspect Live Telemetry</span>
             </a>
           </div>
+
+          <!-- Key Hardware & Infrastructure Metrics Strip -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10 max-w-xl">
+            <div>
+              <div class="text-2xl sm:text-3xl font-extrabold text-white font-mono">14.8 <span class="text-cyan-400 text-lg">EF/s</span></div>
+              <div class="text-xs text-slate-400 mt-0.5">FP8 Tensor Throughput</div>
+            </div>
+            <div>
+              <div class="text-2xl sm:text-3xl font-extrabold text-white font-mono">0.38 <span class="text-cyan-400 text-lg">ms</span></div>
+              <div class="text-xs text-slate-400 mt-0.5">Edge Routing Overhead</div>
+            </div>
+            <div>
+              <div class="text-2xl sm:text-3xl font-extrabold text-white font-mono">NIST-PQC</div>
+              <div class="text-xs text-slate-400 mt-0.5">ML-KEM-1024 Default</div>
+            </div>
+          </div>
         </div>
+
+        <!-- Right Column: Animated Interactive Canvas Tech Core Visualization -->
+        <div class="lg:col-span-5">
+          <div class="relative rounded-3xl glass-panel p-4 sm:p-6 border border-cyan-400/20 shadow-2xl">
+            <div class="flex items-center justify-between mb-3">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span>
+                <span class="text-xs font-mono font-semibold text-slate-200 tracking-wider">TONY-CORE // NEURAL TOPOLOGY</span>
+              </div>
+              <button id="boost-core-btn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-cyan-400/10 text-cyan-300 border border-cyan-400/30 hover:bg-cyan-400/20 transition-colors cursor-pointer">
+                Overclock Pulse
+              </button>
+            </div>
+            
+            <!-- Responsive Canvas Container -->
+            <div id="core-canvas-wrapper" class="relative w-full h-[300px] sm:h-[340px] rounded-2xl bg-obsidian-950/90 border border-white/5 overflow-hidden cursor-crosshair">
+              <canvas id="tony-core-canvas"></canvas>
+              <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between text-[11px] font-mono text-slate-400 pointer-events-none bg-obsidian-950/70 backdrop-blur-md px-3 py-1.5 rounded-xl border border-white/10">
+                <span>NODES: <strong class="text-cyan-400">64 ACTIVE</strong></span>
+                <span id="core-hz-readout">SYNC: 4.80 GHz</span>
+                <span>INTERACT: HOVER / CLICK</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
       </div>
     </div>
   </section>
 
-  <!-- end about section -->
-
-  <!-- book section -->
-  <section class="book_section layout_padding">
-    <div class="container">
-      <div class="heading_container">
-        <h2>
-          Book A Table
-        </h2>
-      </div>
-      <div class="row">
-        <div class="col-md-6">
-          <div class="form_container">
-            <form action="">
-              <div>
-                <input type="text" class="form-control" placeholder="Your Name" />
-              </div>
-              <div>
-                <input type="text" class="form-control" placeholder="Phone Number" />
-              </div>
-              <div>
-                <input type="email" class="form-control" placeholder="Your Email" />
-              </div>
-              <div>
-                <select class="form-control nice-select wide">
-                  <option value="" disabled selected>
-                    How many persons?
-                  </option>
-                  <option value="">
-                    2
-                  </option>
-                  <option value="">
-                    3
-                  </option>
-                  <option value="">
-                    4
-                  </option>
-                  <option value="">
-                    5
-                  </option>
-                </select>
-              </div>
-              <div>
-                <input type="date" class="form-control">
-              </div>
-              <div class="btn_box">
-                <button>
-                  Book Now
-                </button>
-              </div>
-            </form>
-          </div>
+  <!-- 3. CORE TECH DIVISIONS / BENTO GRID SHOWCASE -->
+  <section id="solutions" class="py-20 border-t border-white/5 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-widest text-cyan-400">01 // CORE DIVISIONS</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">Four Pillars of Autonomous Scale</h2>
         </div>
-        <div class="col-md-6">
-          <div class="map_container ">
-            <div id="googleMap"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-  <!-- end book section -->
-
-  <!-- client section -->
-
-  <section class="client_section layout_padding-bottom">
-    <div class="container">
-      <div class="heading_container heading_center psudo_white_primary mb_45">
-        <h2>
-          What Says Our Customers
-        </h2>
-      </div>
-      <div class="carousel-wrap row ">
-        <div class="owl-carousel client_owl-carousel">
-          <div class="item">
-            <div class="box">
-              <div class="detail-box">
-                <p>
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam
-                </p>
-                <h6>
-                  Moana Michell
-                </h6>
-                <p>
-                  magna aliqua
-                </p>
-              </div>
-              <div class="img-box">
-                <img src="images/client1.jpg" alt="" class="box-img">
-              </div>
-            </div>
-          </div>
-          <div class="item">
-            <div class="box">
-              <div class="detail-box">
-                <p>
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam
-                </p>
-                <h6>
-                  Mike Hamell
-                </h6>
-                <p>
-                  magna aliqua
-                </p>
-              </div>
-              <div class="img-box">
-                <img src="images/client2.jpg" alt="" class="box-img">
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- end client section -->
-
-  <!-- footer section -->
-  <footer class="footer_section">
-    <div class="container">
-      <div class="row">
-        <div class="col-md-4 footer-col">
-          <div class="footer_contact">
-            <h4>
-              Contact Us
-            </h4>
-            <div class="contact_link_box">
-              <a href="">
-                <i class="fa fa-map-marker" aria-hidden="true"></i>
-                <span>
-                  Location
-                </span>
-              </a>
-              <a href="">
-                <i class="fa fa-phone" aria-hidden="true"></i>
-                <span>
-                  Call +01 1234567890
-                </span>
-              </a>
-              <a href="">
-                <i class="fa fa-envelope" aria-hidden="true"></i>
-                <span>
-                  demo@gmail.com
-                </span>
-              </a>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-4 footer-col">
-          <div class="footer_detail">
-            <a href="" class="footer-logo">
-              Feane
-            </a>
-            <p>
-              Necessary, making this the first true generator on the Internet. It uses a dictionary of over 200 Latin words, combined with
-            </p>
-            <div class="footer_social">
-              <a href="">
-                <i class="fa fa-facebook" aria-hidden="true"></i>
-              </a>
-              <a href="">
-                <i class="fa fa-twitter" aria-hidden="true"></i>
-              </a>
-              <a href="">
-                <i class="fa fa-linkedin" aria-hidden="true"></i>
-              </a>
-              <a href="">
-                <i class="fa fa-instagram" aria-hidden="true"></i>
-              </a>
-              <a href="">
-                <i class="fa fa-pinterest" aria-hidden="true"></i>
-              </a>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-4 footer-col">
-          <h4>
-            Opening Hours
-          </h4>
-          <p>
-            Everyday
-          </p>
-          <p>
-            10.00 Am -10.00 Pm
-          </p>
-        </div>
-      </div>
-      <div class="footer-info">
-        <p>
-          &copy; <span id="displayYear"></span> All Rights Reserved By
-          <a href="https://html.design/">Free Html Templates</a><br><br>
-          &copy; <span id="displayYear"></span> Distributed By
-          <a href="https://themewagon.com/" target="_blank">ThemeWagon</a>
+        <p class="text-sm text-slate-400 max-w-md">
+          Click any division card to inspect full architectural blueprints, hardware specifications, and SLA guarantees.
         </p>
       </div>
+
+      <!-- Bento Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+        
+        <!-- Card 1: AI Compute Engine (Wide 7 cols) -->
+        <div data-division="ai-compute" class="division-card md:col-span-7 rounded-3xl glass-panel glass-panel-hover p-6 sm:p-8 cursor-pointer flex flex-col justify-between relative overflow-hidden group">
+          <div class="absolute top-0 right-0 w-64 h-64 bg-cyan-400/10 rounded-full blur-3xl -mr-20 -mt-20 group-hover:bg-cyan-400/20 transition-all"></div>
+          <div>
+            <div class="flex items-center justify-between gap-4 mb-6">
+              <div class="w-12 h-12 rounded-2xl bg-cyan-400/10 border border-cyan-400/30 flex items-center justify-center text-cyan-400">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/></svg>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-cyan-400/10 text-cyan-300 border border-cyan-400/20">TONY-TENSOR X9</span>
+            </div>
+            <h3 class="text-2xl font-bold text-white mb-3">AI Compute Engine</h3>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+              Deterministic inference clusters with dynamic KV-cache sharding, speculative decoding pipelines, and optical NVLink interconnects delivering 18,400 tokens/sec per rack.
+            </p>
+          </div>
+          <div class="flex items-center justify-between pt-4 border-t border-white/10">
+            <div class="flex gap-4 text-xs font-mono text-slate-400">
+              <span>• 1.8 TB/s HBM3e</span>
+              <span>• FP4/FP8 Native</span>
+            </div>
+            <span class="text-xs font-mono text-cyan-400 group-hover:translate-x-1 transition-transform">Inspect Specs →</span>
+          </div>
+        </div>
+
+        <!-- Card 2: Zero-Trust Cyber Defense (5 cols) -->
+        <div data-division="cyber-defense" class="division-card md:col-span-5 rounded-3xl glass-panel glass-panel-hover p-6 sm:p-8 cursor-pointer flex flex-col justify-between relative overflow-hidden group">
+          <div class="absolute bottom-0 right-0 w-48 h-48 bg-emerald-400/10 rounded-full blur-3xl -mr-16 -mb-16"></div>
+          <div>
+            <div class="flex items-center justify-between gap-4 mb-6">
+              <div class="w-12 h-12 rounded-2xl bg-emerald-400/10 border border-emerald-400/30 flex items-center justify-center text-emerald-400">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-emerald-400/10 text-emerald-300 border border-emerald-400/20">AEGIS-ZT</span>
+            </div>
+            <h3 class="text-2xl font-bold text-white mb-3">Zero-Trust Cyber Defense</h3>
+            <p class="text-slate-300 text-sm leading-relaxed mb-6">
+              eBPF kernel-level micro-segmentation and autonomous behavioral anomaly mitigation neutralizing DDoS and zero-day exploits in under 400 microseconds.
+            </p>
+          </div>
+          <div class="flex items-center justify-between pt-4 border-t border-white/10">
+            <span class="text-xs font-mono text-slate-400">• SOC2 Type II / FIPS 140-3</span>
+            <span class="text-xs font-mono text-emerald-400 group-hover:translate-x-1 transition-transform">Inspect Specs →</span>
+          </div>
+        </div>
+
+        <!-- Card 3: Cloud Edge Mesh (5 cols) -->
+        <div data-division="edge-mesh" class="division-card md:col-span-5 rounded-3xl glass-panel glass-panel-hover p-6 sm:p-8 cursor-pointer flex flex-col justify-between relative overflow-hidden group">
+          <div>
+            <div class="flex items-center justify-between gap-4 mb-6">
+              <div class="w-12 h-12 rounded-2xl bg-sky-400/10 border border-sky-400/30 flex items-center justify-center text-sky-400">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-sky-400/10 text-sky-300 border border-sky-400/20">312 EDGE POPs</span>
+            </div>
+            <h3 class="text-2xl font-bold text-white mb-3">Cloud Edge Mesh</h3>
+            <p class="text-slate-300 text-sm leading-relaxed mb-6">
+              Anycast BGP routing paired with V8/Wasm isolate execution across 6 continents. Cold starts eliminated via predictive state pre-warming.
+            </p>
+          </div>
+          <div class="flex items-center justify-between pt-4 border-t border-white/10">
+            <span class="text-xs font-mono text-slate-400">• &lt;1.5ms Global Anycast</span>
+            <span class="text-xs font-mono text-sky-400 group-hover:translate-x-1 transition-transform">Inspect Specs →</span>
+          </div>
+        </div>
+
+        <!-- Card 4: Quantum-Ready Storage (7 cols) -->
+        <div data-division="quantum-storage" class="division-card md:col-span-7 rounded-3xl glass-panel glass-panel-hover p-6 sm:p-8 cursor-pointer flex flex-col justify-between relative overflow-hidden group">
+          <div class="absolute top-0 right-0 w-64 h-64 bg-indigo-500/10 rounded-full blur-3xl -mr-20 -mt-20"></div>
+          <div>
+            <div class="flex items-center justify-between gap-4 mb-6">
+              <div class="w-12 h-12 rounded-2xl bg-indigo-400/10 border border-indigo-400/30 flex items-center justify-center text-indigo-400">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"/></svg>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-indigo-400/10 text-indigo-300 border border-indigo-400/20">Q-VAULT NVMe</span>
+            </div>
+            <h3 class="text-2xl font-bold text-white mb-3">Quantum-Ready Storage</h3>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+              Immutable erasure-coded object and vector storage sealed with lattice-based ML-KEM-1024 encryption. Built for multi-petabyte RAG pipelines and zero-RPO disaster recovery.
+            </p>
+          </div>
+          <div class="flex items-center justify-between pt-4 border-t border-white/10">
+            <div class="flex gap-4 text-xs font-mono text-slate-400">
+              <span>• 13-Nines Durability</span>
+              <span>• Native HNSW Vector Index</span>
+            </div>
+            <span class="text-xs font-mono text-indigo-400 group-hover:translate-x-1 transition-transform">Inspect Specs →</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. INTERACTIVE SYSTEM ARCHITECTURE & LIVE TELEMETRY DASHBOARD -->
+  <section id="architecture" class="py-20 border-t border-white/5 bg-obsidian-900/50 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-10 gap-6">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-widest text-cyan-400">02 // TELEMETRY &amp; CONTROL PLANE</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">Real-Time System Architecture</h2>
+        </div>
+
+        <!-- Interactive Mode Switcher -->
+        <div class="inline-flex p-1.5 rounded-2xl glass-panel border border-white/10 self-start lg:self-auto" role="tablist">
+          <button type="button" data-telemetry-mode="edge" class="telemetry-tab active px-4 py-2 rounded-xl text-xs sm:text-sm font-mono font-semibold bg-cyan-400 text-obsidian-950 transition-all cursor-pointer">
+            Global Edge
+          </button>
+          <button type="button" data-telemetry-mode="neural" class="telemetry-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-mono font-semibold text-slate-300 hover:text-white transition-all cursor-pointer">
+            Neural Core
+          </button>
+          <button type="button" data-telemetry-mode="security" class="telemetry-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-mono font-semibold text-slate-300 hover:text-white transition-all cursor-pointer">
+            Security Shield
+          </button>
+        </div>
+      </div>
+
+      <!-- Telemetry Dashboard Container -->
+      <div class="rounded-3xl glass-panel border border-white/10 p-6 sm:p-8 shadow-2xl">
+        
+        <!-- Top KPI Row -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+          <div class="p-4 rounded-2xl bg-obsidian-950/80 border border-white/5">
+            <div class="text-xs font-mono text-slate-400 uppercase" id="kpi-1-label">ACTIVE REQUESTS / SEC</div>
+            <div class="text-2xl sm:text-3xl font-black font-mono text-white mt-1" id="kpi-1-val">4,820,190</div>
+            <div class="text-xs font-mono text-emerald-400 mt-1" id="kpi-1-delta">▲ +12.4% vs 1h avg</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-obsidian-950/80 border border-white/5">
+            <div class="text-xs font-mono text-slate-400 uppercase" id="kpi-2-label">P99 MESH LATENCY</div>
+            <div class="text-2xl sm:text-3xl font-black font-mono text-cyan-400 mt-1" id="kpi-2-val">1.38 ms</div>
+            <div class="text-xs font-mono text-slate-400 mt-1" id="kpi-2-delta">Target SLA: &lt; 5.00 ms</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-obsidian-950/80 border border-white/5">
+            <div class="text-xs font-mono text-slate-400 uppercase" id="kpi-3-label">CACHE HIT RATIO</div>
+            <div class="text-2xl sm:text-3xl font-black font-mono text-white mt-1" id="kpi-3-val">99.42%</div>
+            <div class="text-xs font-mono text-emerald-400 mt-1" id="kpi-3-delta">Zero Origin Bottleneck</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-obsidian-950/80 border border-white/5">
+            <div class="text-xs font-mono text-slate-400 uppercase" id="kpi-4-label">BANDWIDTH THROUGHPUT</div>
+            <div class="text-2xl sm:text-3xl font-black font-mono text-sky-400 mt-1" id="kpi-4-val">84.6 Tbps</div>
+            <div class="text-xs font-mono text-slate-400 mt-1" id="kpi-4-delta">312/312 PoPs Healthy</div>
+          </div>
+        </div>
+
+        <!-- Middle Grid: Live Throughput Graph + Live Stream Logs -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          
+          <!-- Live SVG/Canvas Throughput & Latency Graph -->
+          <div class="lg:col-span-7 rounded-2xl bg-obsidian-950/90 border border-white/10 p-5 flex flex-col justify-between">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div>
+                <h3 class="text-sm font-mono font-bold text-white" id="chart-title">GLOBAL EDGE THROUGHPUT &amp; LATENCY STREAM</h3>
+                <p class="text-xs text-slate-400">60-second rolling telemetry window (1Hz sampling)</p>
+              </div>
+              <div class="flex items-center gap-4 text-xs font-mono">
+                <span class="flex items-center gap-1.5 text-cyan-400"><span class="w-2.5 h-2.5 rounded-sm bg-cyan-400"></span>Throughput</span>
+                <span class="flex items-center gap-1.5 text-indigo-400"><span class="w-2.5 h-2.5 rounded-sm bg-indigo-400"></span>P99 Latency</span>
+              </div>
+            </div>
+
+            <div id="telemetry-canvas-wrap" class="w-full h-56 relative">
+              <canvas id="telemetry-chart-canvas"></canvas>
+            </div>
+          </div>
+
+          <!-- Live Terminal Event Stream -->
+          <div class="lg:col-span-5 rounded-2xl bg-obsidian-950 border border-white/10 p-5 flex flex-col">
+            <div class="flex items-center justify-between pb-3 mb-3 border-b border-white/10">
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                <span class="text-xs font-mono font-semibold text-slate-200">KERNEL EVENT STREAM</span>
+              </div>
+              <span class="text-[11px] font-mono text-slate-500">stdout // live</span>
+            </div>
+            <div id="live-telemetry-logs" class="font-mono text-xs space-y-2.5 overflow-y-auto max-h-56 pr-1 text-slate-300">
+              <!-- Populated dynamically via JS -->
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. PRODUCT & OPEN-SOURCE ECOSYSTEM + BENCHMARKS -->
+  <section id="ecosystem" class="py-20 border-t border-white/5 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-widest text-cyan-400">03 // OPEN-SOURCE ECOSYSTEM</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">Built in the Open. Ready for Production.</h2>
+        </div>
+        <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-400/10 border border-emerald-400/30 text-xs font-mono text-emerald-300">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          <span>Apache-2.0 &amp; MIT Licensed Repositories</span>
+        </div>
+      </div>
+
+      <!-- Ecosystem Cards Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-20">
+        
+        <!-- Repo 1 -->
+        <div class="rounded-3xl glass-panel glass-panel-hover p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-cyan-400/10 text-cyan-300 border border-cyan-400/20">RUST / CUDA</span>
+              <span class="text-xs font-mono text-slate-400">★ 28.4k</span>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2">tony-infer</h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-5">
+              Zero-overhead LLM inference runtime featuring continuous batching, FlashAttention-4 kernels, and instant tensor parallelism.
+            </p>
+          </div>
+          <div>
+            <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-obsidian-950 border border-white/10 font-mono text-xs text-slate-300">
+              <code class="truncate">git clone https://github.com/tony-sys/tony-infer.git</code>
+              <button type="button" data-copy="git clone https://github.com/tony-sys/tony-infer.git" class="copy-git-btn shrink-0 px-2.5 py-1 rounded-lg bg-white/10 hover:bg-cyan-400 hover:text-obsidian-950 text-white font-semibold transition-colors cursor-pointer">
+                Copy
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Repo 2 -->
+        <div class="rounded-3xl glass-panel glass-panel-hover p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-emerald-400/10 text-emerald-300 border border-emerald-400/20">C / eBPF</span>
+              <span class="text-xs font-mono text-slate-400">★ 19.1k</span>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2">tony-aegis-ebpf</h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-5">
+              XDP packet filtering and zero-trust identity mesh enforcing cryptographic mTLS across Kubernetes and bare-metal nodes.
+            </p>
+          </div>
+          <div>
+            <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-obsidian-950 border border-white/10 font-mono text-xs text-slate-300">
+              <code class="truncate">git clone https://github.com/tony-sys/tony-aegis.git</code>
+              <button type="button" data-copy="git clone https://github.com/tony-sys/tony-aegis.git" class="copy-git-btn shrink-0 px-2.5 py-1 rounded-lg bg-white/10 hover:bg-cyan-400 hover:text-obsidian-950 text-white font-semibold transition-colors cursor-pointer">
+                Copy
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Repo 3 -->
+        <div class="rounded-3xl glass-panel glass-panel-hover p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-sky-400/10 text-sky-300 border border-sky-400/20">GO / WASM</span>
+              <span class="text-xs font-mono text-slate-400">★ 15.7k</span>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2">tony-edge-cli</h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-5">
+              Single-binary deployment orchestrator for instant GitHub Pages static previews, edge workers, and global KV replication.
+            </p>
+          </div>
+          <div>
+            <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-obsidian-950 border border-white/10 font-mono text-xs text-slate-300">
+              <code class="truncate">git clone https://github.com/tony-sys/tony-cli.git</code>
+              <button type="button" data-copy="git clone https://github.com/tony-sys/tony-cli.git" class="copy-git-btn shrink-0 px-2.5 py-1 rounded-lg bg-white/10 hover:bg-cyan-400 hover:text-obsidian-950 text-white font-semibold transition-colors cursor-pointer">
+                Copy
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Benchmarks Comparison Block -->
+      <div id="benchmarks" class="rounded-3xl glass-panel border border-white/10 p-6 sm:p-10">
+        <div class="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-widest text-cyan-400">04 // VERIFIED BENCHMARKS</span>
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">TONY Engine vs. Legacy Cloud Stacks</h3>
+          </div>
+          <span class="text-xs font-mono text-slate-400">MLPerf &amp; SPECcloud 2026 Verified Suite</span>
+        </div>
+
+        <div class="space-y-6">
+          <!-- Bar 1 -->
+          <div>
+            <div class="flex justify-between text-xs sm:text-sm font-mono mb-2">
+              <span class="text-white font-semibold">LLM Token Generation Throughput (70B FP8)</span>
+              <span class="text-cyan-400 font-bold">TONY: 18,400 tok/s (3.1x Faster)</span>
+            </div>
+            <div class="w-full h-3.5 rounded-full bg-obsidian-950 overflow-hidden p-0.5 border border-white/10">
+              <div class="h-full rounded-full bg-gradient-to-r from-cyan-400 to-blue-500" style="width: 96%"></div>
+            </div>
+            <div class="w-full h-2 rounded-full bg-obsidian-950 overflow-hidden mt-1.5">
+              <div class="h-full rounded-full bg-slate-600" style="width: 31%"></div>
+            </div>
+            <div class="text-[11px] font-mono text-slate-400 mt-1">Legacy Hyperscaler Baseline: 5,920 tok/s</div>
+          </div>
+
+          <!-- Bar 2 -->
+          <div>
+            <div class="flex justify-between text-xs sm:text-sm font-mono mb-2">
+              <span class="text-white font-semibold">Cold-Start Isolate Boot Latency</span>
+              <span class="text-emerald-400 font-bold">TONY: 0.42 ms (14x Faster)</span>
+            </div>
+            <div class="w-full h-3.5 rounded-full bg-obsidian-950 overflow-hidden p-0.5 border border-white/10">
+              <div class="h-full rounded-full bg-gradient-to-r from-emerald-400 to-cyan-400" style="width: 94%"></div>
+            </div>
+            <div class="w-full h-2 rounded-full bg-obsidian-950 overflow-hidden mt-1.5">
+              <div class="h-full rounded-full bg-slate-600" style="width: 14%"></div>
+            </div>
+            <div class="text-[11px] font-mono text-slate-400 mt-1">Standard Container Runtime: 5.88 ms</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 6. INTERACTIVE TERMINAL / COMMAND SANDBOX -->
+  <section id="sandbox" class="py-20 border-t border-white/5 bg-obsidian-900/60 relative">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10">
+        <span class="text-xs font-mono uppercase tracking-widest text-cyan-400">05 // INTERACTIVE SHELL</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">TONY Command Sandbox</h2>
+        <p class="text-sm text-slate-400 mt-2 max-w-xl mx-auto">
+          Test live system orchestration directly in your browser. Try <code class="text-cyan-300">tony --help</code>, <code class="text-cyan-300">tony --status</code>, <code class="text-cyan-300">tony --deploy</code>, or <code class="text-cyan-300">tony --benchmark</code>.
+        </p>
+      </div>
+
+      <!-- Terminal Window -->
+      <div class="rounded-3xl overflow-hidden border border-cyan-400/30 shadow-2xl shadow-cyan-950/40 bg-obsidian-950">
+        <!-- Terminal Header -->
+        <div class="px-4 py-3 bg-obsidian-850 border-b border-white/10 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+            <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+            <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+            <span class="ml-2 text-xs font-mono text-slate-400">operator@tony-edge-01:~</span>
+          </div>
+          <!-- Quick Command Chips -->
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" data-cmd="tony --status" class="quick-cmd-btn px-2.5 py-1 rounded-lg text-[11px] font-mono bg-white/5 hover:bg-cyan-400/20 text-cyan-300 border border-white/10 transition-colors cursor-pointer">tony --status</button>
+            <button type="button" data-cmd="tony --deploy" class="quick-cmd-btn px-2.5 py-1 rounded-lg text-[11px] font-mono bg-white/5 hover:bg-cyan-400/20 text-cyan-300 border border-white/10 transition-colors cursor-pointer">tony --deploy</button>
+            <button type="button" data-cmd="tony --benchmark" class="quick-cmd-btn px-2.5 py-1 rounded-lg text-[11px] font-mono bg-white/5 hover:bg-cyan-400/20 text-cyan-300 border border-white/10 transition-colors cursor-pointer">tony --benchmark</button>
+            <button type="button" data-cmd="clear" class="quick-cmd-btn px-2.5 py-1 rounded-lg text-[11px] font-mono bg-white/5 hover:bg-rose-500/20 text-slate-300 border border-white/10 transition-colors cursor-pointer">clear</button>
+          </div>
+        </div>
+
+        <!-- Terminal Output Body -->
+        <div id="terminal-output" class="p-5 sm:p-6 font-mono text-xs sm:text-sm space-y-3 h-80 overflow-y-auto text-slate-200">
+          <div class="text-cyan-400">TONY OS Kernel v4.9.2-quantum (x86_64-unknown-linux-gnu)</div>
+          <div class="text-slate-400">Connected to global control plane [us-east, eu-central, ap-south]. Type <span class="text-white font-semibold">tony --help</span> for available commands.</div>
+        </div>
+
+        <!-- Terminal Input Form -->
+        <form id="terminal-form" class="px-5 py-3.5 bg-obsidian-900 border-t border-white/10 flex items-center gap-3">
+          <span class="font-mono text-sm font-bold text-cyan-400 select-none">❯</span>
+          <input id="terminal-input" type="text" autocomplete="off" spellcheck="false" placeholder="Enter command (e.g., tony --deploy)..." class="w-full bg-transparent text-white font-mono text-xs sm:text-sm focus:outline-none placeholder:text-slate-600" />
+          <button type="submit" class="px-4 py-1.5 rounded-xl bg-cyan-400 text-obsidian-950 font-mono text-xs font-bold hover:bg-cyan-300 transition-colors cursor-pointer">
+            Run
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. DEPLOY / CONTACT CTA & MULTI-COLUMN FOOTER -->
+  <footer id="deploy" class="border-t border-white/10 bg-obsidian-950 pt-16 pb-12 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- GitHub Pages Instant Deployment Banner -->
+      <div class="rounded-3xl glass-panel border border-cyan-400/25 p-6 sm:p-10 mb-16 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+        <div class="space-y-3 max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-400/10 border border-emerald-400/30 text-xs font-mono text-emerald-300">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span>100% STATIC GITHUB PAGES ARCHITECTURE</span>
+          </div>
+          <h3 class="text-2xl sm:text-3xl font-extrabold text-white">Deploy TONY Flagship on GitHub Pages in 30 Seconds</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Zero bundlers, zero Node build steps, and zero external asset dependencies. Push this single <code class="text-cyan-300">index.html</code> to your repository's <code class="text-cyan-300">main</code> branch and enable GitHub Pages.
+          </p>
+        </div>
+
+        <div class="w-full lg:w-auto flex flex-col sm:flex-row gap-3">
+          <button type="button" data-copy="git init && git add index.html && git commit -m 'Deploy TONY Flagship' && git push -u origin main" class="copy-git-btn px-5 py-3.5 rounded-2xl bg-cyan-400 text-obsidian-950 font-bold text-sm hover:bg-cyan-300 transition-all cursor-pointer text-center">
+            Copy GitHub Deploy Command
+          </button>
+          <button type="button" id="footer-console-trigger" class="px-5 py-3.5 rounded-2xl glass-panel text-white font-semibold text-sm hover:border-cyan-400/50 transition-all cursor-pointer text-center">
+            Request Enterprise Cluster
+          </button>
+        </div>
+      </div>
+
+      <!-- Multi-Column Tech Footer -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-white/10">
+        
+        <!-- Brand Column -->
+        <div class="lg:col-span-2 space-y-4">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-lg bg-cyan-400 flex items-center justify-center font-black text-obsidian-950">T</div>
+            <span class="font-black text-xl tracking-wider text-white">TONY SYSTEMS</span>
+          </div>
+          <p class="text-sm text-slate-400 max-w-sm leading-relaxed">
+            Engineering sovereign AI compute fabrics, post-quantum storage networks, and autonomous zero-trust edge infrastructure.
+          </p>
+          <!-- GitHub Pages Readiness Badge -->
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-obsidian-900 border border-white/10 text-xs font-mono text-slate-300">
+            <svg class="w-4 h-4 text-cyan-400" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+            <span>GitHub Pages Static Verified • v4.9</span>
+          </div>
+        </div>
+
+        <!-- Platform Links -->
+        <div>
+          <h4 class="text-xs font-mono font-bold uppercase tracking-wider text-white mb-4">Infrastructure</h4>
+          <ul class="space-y-2.5 text-sm text-slate-400">
+            <li><a href="#solutions" class="hover:text-cyan-400 transition-colors">AI Compute Engine</a></li>
+            <li><a href="#solutions" class="hover:text-cyan-400 transition-colors">Zero-Trust Defense</a></li>
+            <li><a href="#solutions" class="hover:text-cyan-400 transition-colors">Cloud Edge Mesh</a></li>
+            <li><a href="#solutions" class="hover:text-cyan-400 transition-colors">Quantum-Ready Storage</a></li>
+          </ul>
+        </div>
+
+        <!-- Developers Links -->
+        <div>
+          <h4 class="text-xs font-mono font-bold uppercase tracking-wider text-white mb-4">Developers</h4>
+          <ul class="space-y-2.5 text-sm text-slate-400">
+            <li><a href="#architecture" class="hover:text-cyan-400 transition-colors">Telemetry API</a></li>
+            <li><a href="#ecosystem" class="hover:text-cyan-400 transition-colors">Open-Source SDKs</a></li>
+            <li><a href="#benchmarks" class="hover:text-cyan-400 transition-colors">MLPerf Benchmarks</a></li>
+            <li><a href="#sandbox" class="hover:text-cyan-400 transition-colors">Interactive CLI</a></li>
+          </ul>
+        </div>
+
+        <!-- Newsletter Signup -->
+        <div>
+          <h4 class="text-xs font-mono font-bold uppercase tracking-wider text-white mb-4">Kernel Dispatches</h4>
+          <p class="text-xs text-slate-400 mb-3 leading-relaxed">Receive monthly architecture whitepapers and security advisories.</p>
+          <form id="newsletter-form" class="space-y-2">
+            <input id="newsletter-email" type="email" required placeholder="engineer@domain.io" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-900 border border-white/10 text-xs text-white focus:outline-none focus:border-cyan-400" />
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-white/10 hover:bg-cyan-400 hover:text-obsidian-950 text-white font-semibold text-xs transition-colors cursor-pointer">
+              Subscribe to Dispatch
+            </button>
+          </form>
+        </div>
+
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-slate-500">
+        <div>© 2026 TONY Systems Inc. All rights reserved.</div>
+        <div class="flex items-center gap-6">
+          <a href="#architecture" class="hover:text-slate-300">System Status: 99.999%</a>
+          <a href="#solutions" class="hover:text-slate-300">Security &amp; PQC</a>
+          <a href="#deploy" class="hover:text-slate-300">MIT / Apache-2.0</a>
+        </div>
+      </div>
+
     </div>
   </footer>
-  <!-- footer section -->
 
-  <!-- jQery -->
-  <script src="js/jquery-3.4.1.min.js"></script>
-  <!-- popper js -->
-  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous">
-  </script>
-  <!-- bootstrap js -->
-  <script src="js/bootstrap.js"></script>
-  <!-- owl slider -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js">
-  </script>
-  <!-- isotope js -->
-  <script src="https://unpkg.com/isotope-layout@3.0.4/dist/isotope.pkgd.min.js"></script>
-  <!-- nice select -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-nice-select/1.1.0/js/jquery.nice-select.min.js"></script>
-  <!-- custom js -->
-  <script src="js/custom.js"></script>
-  <!-- Google Map -->
-  <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCh39n5U-4IoWpsVGUHWdqB6puEkhRLdmI&callback=myMap">
-  </script>
-  <!-- End Google Map -->
+  <!-- INTERACTIVE MODAL 1: LAUNCH CONSOLE DRAWER / MODAL -->
+  <div id="console-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian-950/80 backdrop-blur-md">
+    <div class="w-full max-w-xl rounded-3xl glass-panel border border-cyan-400/30 p-6 sm:p-8 shadow-2xl relative animate-[fadeIn_0.2s_ease-out]">
+      <div class="flex items-center justify-between pb-4 mb-5 border-b border-white/10">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse"></span>
+          <h3 class="text-lg font-extrabold text-white font-mono">TONY CLOUD CONSOLE // PROVISION</h3>
+        </div>
+        <button id="close-console-btn" type="button" aria-label="Close Console" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
 
+      <form id="provision-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-mono uppercase text-slate-400 mb-1.5">Cluster Workload Profile</label>
+          <select id="cluster-profile" class="w-full px-4 py-3 rounded-xl bg-obsidian-950 border border-white/10 text-sm text-white focus:outline-none focus:border-cyan-400">
+            <option value="AI Compute Pod (8x TONY-Tensor X9)">AI Compute Pod (8x TONY-Tensor X9 • 1.4TB HBM3e)</option>
+            <option value="Global Edge Mesh (312 PoP Anycast)">Global Edge Mesh (312 PoP Anycast • Wasm Isolates)</option>
+            <option value="Quantum-Vault Storage (1 PB NVMe-oF)">Quantum-Vault Storage (1 PB NVMe-oF • ML-KEM-1024)</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-mono uppercase text-slate-400 mb-1.5">Primary Region</label>
+            <select id="cluster-region" class="w-full px-4 py-3 rounded-xl bg-obsidian-950 border border-white/10 text-sm text-white focus:outline-none focus:border-cyan-400">
+              <option value="us-east-1 (Ashburn)">us-east-1 (Ashburn)</option>
+              <option value="eu-central-1 (Frankfurt)">eu-central-1 (Frankfurt)</option>
+              <option value="ap-south-1 (Mumbai / Singapore)">ap-south-1 (Singapore)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-mono uppercase text-slate-400 mb-1.5">Operator Email</label>
+            <input id="operator-email" type="email" required placeholder="dev@company.com" class="w-full px-4 py-3 rounded-xl bg-obsidian-950 border border-white/10 text-sm text-white focus:outline-none focus:border-cyan-400" />
+          </div>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-cyan-400/5 border border-cyan-400/20 text-xs font-mono text-cyan-300 flex items-center justify-between">
+          <span>ESTIMATED PROVISION TIME:</span>
+          <span class="font-bold">~14.2 SECONDS</span>
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-3">
+          <button type="button" id="cancel-console-btn" class="px-4 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/5 cursor-pointer">Cancel</button>
+          <button type="submit" class="px-6 py-2.5 rounded-xl text-sm font-bold bg-cyan-400 text-obsidian-950 hover:bg-cyan-300 transition-colors cursor-pointer">
+            Deploy Instance
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE MODAL 2: DIVISION ARCHITECTURE SPEC MODAL -->
+  <div id="spec-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian-950/80 backdrop-blur-md">
+    <div class="w-full max-w-2xl rounded-3xl glass-panel border border-cyan-400/30 p-6 sm:p-8 shadow-2xl relative">
+      <div class="flex items-start justify-between pb-4 mb-5 border-b border-white/10">
+        <div>
+          <span id="spec-badge" class="px-2.5 py-1 rounded-md text-xs font-mono bg-cyan-400/10 text-cyan-300 border border-cyan-400/20">SPECIFICATION</span>
+          <h3 id="spec-title" class="text-2xl font-extrabold text-white mt-2">Division Architecture</h3>
+        </div>
+        <button id="close-spec-btn" type="button" aria-label="Close Specification Modal" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <p id="spec-desc" class="text-sm sm:text-base text-slate-300 leading-relaxed mb-6"></p>
+      <div id="spec-metrics" class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6"></div>
+      <div class="flex justify-end">
+        <button id="spec-deploy-cta" type="button" class="px-5 py-2.5 rounded-xl bg-cyan-400 text-obsidian-950 font-bold text-sm hover:bg-cyan-300 transition-colors cursor-pointer">
+          Launch This Module in Console
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SELF-CONTAINED INTERACTIVE APPLICATION LOGIC -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ----------------------------------------------------------------------
+       * 1. NON-BLOCKING TOAST NOTIFICATION SYSTEM (No alert() used)
+       * -------------------------------------------------------------------- */
+      function showToast(title, message, accent = 'cyan') {
+        const container = document.getElementById('toast-container');
+        if (!container) return;
+
+        const borderClass = accent === 'emerald' ? 'border-emerald-400/40' : 'border-cyan-400/40';
+        const dotClass = accent === 'emerald' ? 'bg-emerald-400' : 'bg-cyan-400';
+
+        const toast = document.createElement('div');
+        toast.className = `pointer-events-auto max-w-sm w-full glass-panel ${borderClass} rounded-2xl p-4 shadow-2xl transform transition-all duration-300 translate-y-2 opacity-0`;
+        toast.innerHTML = `
+          <div class="flex items-start gap-3">
+            <span class="w-2.5 h-2.5 rounded-full ${dotClass} mt-1.5 shrink-0"></span>
+            <div class="flex-1 min-w-0">
+              <p class="text-xs font-mono font-bold text-white uppercase tracking-wider">${title}</p>
+              <p class="text-xs text-slate-300 mt-1 leading-relaxed">${message}</p>
+            </div>
+          </div>
+        `;
+        container.appendChild(toast);
+
+        requestAnimationFrame(() => {
+          toast.classList.remove('translate-y-2', 'opacity-0');
+        });
+
+        setTimeout(() => {
+          toast.classList.add('opacity-0', 'translate-y-2');
+          setTimeout(() => toast.remove(), 300);
+        }, 3800);
+      }
+
+      /* ----------------------------------------------------------------------
+       * 2. MOBILE MENU & MODAL CONTROLS
+       * -------------------------------------------------------------------- */
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener('click', () => {
+          mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+          link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+      }
+
+      const consoleModal = document.getElementById('console-modal');
+      const openConsoleBtns = [
+        document.getElementById('open-console-btn'),
+        document.getElementById('footer-console-trigger')
+      ];
+      const closeConsoleBtns = [
+        document.getElementById('close-console-btn'),
+        document.getElementById('cancel-console-btn')
+      ];
+
+      function openConsole() {
+        if (!consoleModal) return;
+        consoleModal.classList.remove('hidden');
+        consoleModal.classList.add('flex');
+      }
+      function closeConsole() {
+        if (!consoleModal) return;
+        consoleModal.classList.add('hidden');
+        consoleModal.classList.remove('flex');
+      }
+
+      openConsoleBtns.forEach(btn => btn && btn.addEventListener('click', openConsole));
+      closeConsoleBtns.forEach(btn => btn && btn.addEventListener('click', closeConsole));
+      if (consoleModal) {
+        consoleModal.addEventListener('click', (e) => {
+          if (e.target === consoleModal) closeConsole();
+        });
+      }
+
+      const provisionForm = document.getElementById('provision-form');
+      if (provisionForm) {
+        provisionForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const profile = document.getElementById('cluster-profile').value;
+          const region = document.getElementById('cluster-region').value;
+          closeConsole();
+          showToast('Cluster Provisioning Initiated', `${profile} spinning up in ${region}. Telemetry endpoint ready.`, 'emerald');
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+       * 3. HERO LIVE STATUS TICKER
+       * -------------------------------------------------------------------- */
+      const tickerFeeds = [
+        'GLOBAL MESH: 312 POPs ACTIVE • P99 LATENCY 1.42ms • 99.9994% UPTIME',
+        'AI COMPUTE: 14.8 EXAFLOPS ONLINE • TENSOR-X9 UTILIZATION 94.2%',
+        'ZERO-TRUST AEGIS: 1.9B THREATS MITIGATED / 24H • PQC TUNNELS VERIFIED',
+        'GITHUB PAGES STATIC ENGINE: ZERO-DEPENDENCY EDGE BUILD VERIFIED'
+      ];
+      let tickerIdx = 0;
+      const tickerEl = document.getElementById('live-ticker-text');
+      const cycleTickerBtn = document.getElementById('cycle-ticker-btn');
+
+      function updateTicker() {
+        tickerIdx = (tickerIdx + 1) % tickerFeeds.length;
+        if (tickerEl) tickerEl.textContent = tickerFeeds[tickerIdx];
+      }
+      if (cycleTickerBtn) cycleTickerBtn.addEventListener('click', updateTicker);
+      setInterval(updateTicker, 5500);
+
+      /* ----------------------------------------------------------------------
+       * 4. HERO ANIMATED INTERACTIVE CANVAS TECH CORE VISUALIZATION
+       * -------------------------------------------------------------------- */
+      const coreCanvas = document.getElementById('tony-core-canvas');
+      const coreWrapper = document.getElementById('core-canvas-wrapper');
+      const boostBtn = document.getElementById('boost-core-btn');
+      const hzReadout = document.getElementById('core-hz-readout');
+
+      let coreSpeedMultiplier = 1;
+      let coreMouse = { x: -999, y: -999 };
+
+      if (boostBtn) {
+        boostBtn.addEventListener('click', () => {
+          coreSpeedMultiplier = 3.2;
+          if (hzReadout) hzReadout.textContent = 'SYNC: 6.40 GHz [BOOST]';
+          showToast('Core Overclock Active', 'Neural topology synchronized at 6.40 GHz burst frequency.');
+          setTimeout(() => {
+            coreSpeedMultiplier = 1;
+            if (hzReadout) hzReadout.textContent = 'SYNC: 4.80 GHz';
+          }, 3500);
+        });
+      }
+
+      if (coreCanvas && coreWrapper) {
+        const ctx = coreCanvas.getContext('2d');
+        let width = 0;
+        let height = 0;
+        const nodes = [];
+        const NODE_COUNT = 38;
+
+        function resizeCoreCanvas() {
+          const rect = coreWrapper.getBoundingClientRect();
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          width = rect.width;
+          height = rect.height;
+          coreCanvas.width = width * dpr;
+          coreCanvas.height = height * dpr;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function initCoreNodes() {
+          nodes.length = 0;
+          for (let i = 0; i < NODE_COUNT; i++) {
+            const angle = (i / NODE_COUNT) * Math.PI * 2;
+            const ring = i % 3;
+            const radius = 52 + ring * 38;
+            nodes.push({
+              angle,
+              radius,
+              ring,
+              speed: (ring % 2 === 0 ? 1 : -1) * (0.004 + ring * 0.002),
+              size: ring === 0 ? 3 : 2.2
+            });
+          }
+        }
+
+        coreWrapper.addEventListener('mousemove', (e) => {
+          const rect = coreWrapper.getBoundingClientRect();
+          coreMouse.x = e.clientX - rect.left;
+          coreMouse.y = e.clientY - rect.top;
+        });
+        coreWrapper.addEventListener('mouseleave', () => {
+          coreMouse.x = -999;
+          coreMouse.y = -999;
+        });
+        coreWrapper.addEventListener('click', () => {
+          coreSpeedMultiplier = 2.6;
+          setTimeout(() => { coreSpeedMultiplier = 1; }, 1800);
+        });
+
+        let pulsePhase = 0;
+        function drawCore() {
+          ctx.clearRect(0, 0, width, height);
+          const cx = width / 2;
+          const cy = height / 2 - 10;
+          pulsePhase += 0.03 * coreSpeedMultiplier;
+
+          // Subtle Orbital Rings
+          [52, 90, 128].forEach((r, idx) => {
+            ctx.beginPath();
+            ctx.arc(cx, cy, r, 0, Math.PI * 2);
+            ctx.strokeStyle = idx === 1 ? 'rgba(0, 245, 212, 0.18)' : 'rgba(56, 189, 248, 0.1)';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          });
+
+          // Calculate Node Positions
+          const pts = nodes.map(n => {
+            n.angle += n.speed * coreSpeedMultiplier;
+            const x = cx + Math.cos(n.angle) * n.radius;
+            const y = cy + Math.sin(n.angle) * (n.radius * 0.86);
+            return { x, y, size: n.size, ring: n.ring };
+          });
+
+          // Connect Inter-Node Synapses
+          for (let i = 0; i < pts.length; i++) {
+            for (let j = i + 1; j < pts.length; j++) {
+              const dx = pts[i].x - pts[j].x;
+              const dy = pts[i].y - pts[j].y;
+              const dist = Math.hypot(dx, dy);
+              if (dist < 68) {
+                ctx.beginPath();
+                ctx.moveTo(pts[i].x, pts[i].y);
+                ctx.lineTo(pts[j].x, pts[j].y);
+                ctx.strokeStyle = `rgba(0, 245, 212, ${(1 - dist / 68) * 0.35})`;
+                ctx.lineWidth = 0.9;
+                ctx.stroke();
+              }
+            }
+            // Mouse Interactive Tether
+            const mDist = Math.hypot(pts[i].x - coreMouse.x, pts[i].y - coreMouse.y);
+            if (mDist < 110) {
+              ctx.beginPath();
+              ctx.moveTo(pts[i].x, pts[i].y);
+              ctx.lineTo(coreMouse.x, coreMouse.y);
+              ctx.strokeStyle = `rgba(56, 189, 248, ${(1 - mDist / 110) * 0.7})`;
+              ctx.lineWidth = 1.2;
+              ctx.stroke();
+            }
+          }
+
+          // Draw Nodes
+          pts.forEach(p => {
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            ctx.fillStyle = p.ring === 0 ? '#00F5D4' : '#38BDF8';
+            ctx.fill();
+          });
+
+          // Central Quantum Core Emblem
+          const coreGlow = 18 + Math.sin(pulsePhase) * 4;
+          const grad = ctx.createRadialGradient(cx, cy, 2, cx, cy, coreGlow * 1.8);
+          grad.addColorStop(0, 'rgba(0, 245, 212, 0.95)');
+          grad.addColorStop(0.5, 'rgba(6, 182, 212, 0.3)');
+          grad.addColorStop(1, 'rgba(4, 6, 9, 0)');
+          ctx.beginPath();
+          ctx.arc(cx, cy, coreGlow * 1.8, 0, Math.PI * 2);
+          ctx.fillStyle = grad;
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.arc(cx, cy, 11, 0, Math.PI * 2);
+          ctx.fillStyle = '#040609';
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = '#00F5D4';
+          ctx.stroke();
+
+          requestAnimationFrame(drawCore);
+        }
+
+        resizeCoreCanvas();
+        initCoreNodes();
+        window.addEventListener('resize', resizeCoreCanvas);
+        drawCore();
+      }
+
+      /* ----------------------------------------------------------------------
+       * 5. DIVISION BENTO CARDS -> EXPANDABLE SPEC MODAL
+       * -------------------------------------------------------------------- */
+      const divisionSpecs = {
+        'ai-compute': {
+          badge: 'TONY-TENSOR X9 ARCHITECTURE',
+          title: 'AI Compute Engine',
+          desc: 'Purpose-built distributed inference and fine-tuning fabric utilizing liquid-cooled Tensor-X9 accelerators, RDMA RoCEv2 non-blocking fabrics, and automated speculative decoding.',
+          metrics: [
+            { label: 'Rack Density', value: '14.8 EF/s FP8' },
+            { label: 'Interconnect', value: '3.6 TB/s Optical' },
+            { label: 'Token Latency', value: '4.1 ms TTFT' }
+          ]
+        },
+        'cyber-defense': {
+          badge: 'AEGIS ZERO-TRUST KERNEL',
+          title: 'Zero-Trust Cyber Defense',
+          desc: 'Hardware-enforced enclave isolation paired with real-time eBPF syscall inspection. Every packet is cryptographically attested with ephemeral SPIFFE identities.',
+          metrics: [
+            { label: 'Mitigation Time', value: '< 380 µs' },
+            { label: 'DDoS Scrubbing', value: '240 Tbps Cap' },
+            { label: 'Compliance', value: 'FIPS 140-3 L3' }
+          ]
+        },
+        'edge-mesh': {
+          badge: 'ANYCAST GLOBAL EDGE FABRIC',
+          title: 'Cloud Edge Mesh',
+          desc: 'Execute stateful WebAssembly and V8 isolates within 15 milliseconds of 99.4% of the world’s connected population with instant CRDT state synchronization.',
+          metrics: [
+            { label: 'Global PoPs', value: '312 Locations' },
+            { label: 'Cold Start', value: '0.42 ms' },
+            { label: 'BGP Failover', value: '< 50 ms' }
+          ]
+        },
+        'quantum-storage': {
+          badge: 'Q-VAULT LATTICE STORAGE',
+          title: 'Quantum-Ready Storage',
+          desc: 'Post-quantum ML-KEM-1024 encrypted object and vector engine engineered for billion-scale embeddings, zero-copy snapshots, and 13-nines durability.',
+          metrics: [
+            { label: 'Durability', value: '99.99999999999%' },
+            { label: 'Cipher Suite', value: 'ML-KEM-1024' },
+            { label: 'Vector Recall', value: '99.8% @ 1.2ms' }
+          ]
+        }
+      };
+
+      const specModal = document.getElementById('spec-modal');
+      const closeSpecBtn = document.getElementById('close-spec-btn');
+      const specDeployCta = document.getElementById('spec-deploy-cta');
+
+      document.querySelectorAll('.division-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const key = card.getAttribute('data-division');
+          const info = divisionSpecs[key];
+          if (!info || !specModal) return;
+
+          document.getElementById('spec-badge').textContent = info.badge;
+          document.getElementById('spec-title').textContent = info.title;
+          document.getElementById('spec-desc').textContent = info.desc;
+
+          const metricsContainer = document.getElementById('spec-metrics');
+          metricsContainer.innerHTML = info.metrics.map(m => `
+            <div class="p-3.5 rounded-2xl bg-obsidian-950 border border-white/10">
+              <div class="text-[11px] font-mono text-slate-400 uppercase">${m.label}</div>
+              <div class="text-base font-bold font-mono text-cyan-400 mt-1">${m.value}</div>
+            </div>
+          `).join('');
+
+          specModal.classList.remove('hidden');
+          specModal.classList.add('flex');
+        });
+      });
+
+      function closeSpecModal() {
+        if (!specModal) return;
+        specModal.classList.add('hidden');
+        specModal.classList.remove('flex');
+      }
+      if (closeSpecBtn) closeSpecBtn.addEventListener('click', closeSpecModal);
+      if (specModal) {
+        specModal.addEventListener('click', (e) => {
+          if (e.target === specModal) closeSpecModal();
+        });
+      }
+      if (specDeployCta) {
+        specDeployCta.addEventListener('click', () => {
+          closeSpecModal();
+          openConsole();
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+       * 6. INTERACTIVE SYSTEM ARCHITECTURE & LIVE TELEMETRY DASHBOARD
+       * -------------------------------------------------------------------- */
+      const telemetryModes = {
+        edge: {
+          title: 'GLOBAL EDGE THROUGHPUT & LATENCY STREAM',
+          kpis: [
+            { label: 'ACTIVE REQUESTS / SEC', val: '4,820,190', delta: '▲ +12.4% vs 1h avg' },
+            { label: 'P99 MESH LATENCY', val: '1.38 ms', delta: 'Target SLA: < 5.00 ms' },
+            { label: 'CACHE HIT RATIO', val: '99.42%', delta: 'Zero Origin Bottleneck' },
+            { label: 'BANDWIDTH THROUGHPUT', val: '84.6 Tbps', delta: '312/312 PoPs Healthy' }
+          ],
+          logs: [
+            '[EDGE-SIN04] Anycast BGP route converged in 18ms (AS64512)',
+            '[WASM-ISO] Warm isolate pool scaled +420 workers in eu-central',
+            '[CACHE-KV] Global invalidation propagated across 312 PoPs in 41ms',
+            '[TLS-1.3] OCSP stapling refreshed for *.tony.systems'
+          ],
+          baseThroughput: 72
+        },
+        neural: {
+          title: 'NEURAL CORE TENSOR-X9 CLUSTER TELEMETRY',
+          kpis: [
+            { label: 'INFERENCE TOKENS / SEC', val: '1,940,500', delta: '▲ 96.4% SM Occupancy' },
+            { label: 'TIME TO FIRST TOKEN', val: '4.12 ms', delta: 'Speculative Draft Active' },
+            { label: 'HBM3e BANDWIDTH', val: '1.78 TB/s', delta: 'ECC Zero Uncorrected Errors' },
+            { label: 'ACTIVE MODEL SHARDS', val: '128 Pods', delta: 'NVLink Optical Full-Mesh' }
+          ],
+          logs: [
+            '[TENSOR-09] FlashAttention-4 kernel dispatched on rack #14',
+            '[KV-CACHE] Prefix cache hit 88.4% on system prompt hash 0x9f2a',
+            '[THERMAL] Direct-to-chip liquid loop steady at 38.4°C',
+            '[SCHEDULER] Continuous batch queue depth: 14 (0 dropped)'
+          ],
+          baseThroughput: 86
+        },
+        security: {
+          title: 'AEGIS ZERO-TRUST & PQC SHIELD TELEMETRY',
+          kpis: [
+            { label: 'PACKETS INSPECTED / SEC', val: '142.8 M', delta: 'eBPF XDP Line-Rate' },
+            { label: 'THREATS MITIGATED (24H)', val: '1,904,220', delta: '0 Bypass Incidents' },
+            { label: 'PQC HANDSHAKE OVERHEAD', val: '0.19 ms', delta: 'ML-KEM-1024 Enforced' },
+            { label: 'ATTESTED WORKLOADS', val: '100.0%', delta: 'SPIFFE SVID Verified' }
+          ],
+          logs: [
+            '[XDP-DROP] Volumetric SYN flood blocked at NIC ingress (1.4 Tbps)',
+            '[PQC-KMS] Root lattice keys rotated cleanly across 18 vaults',
+            '[ZT-MESH] Unauthorized lateral pod probe quarantined in 290µs',
+            '[AUDIT] Immutable Merkle log root anchored to ledger #88412'
+          ],
+          baseThroughput: 64
+        }
+      };
+
+      let currentTelemetryMode = 'edge';
+      const throughputSeries = Array.from({ length: 36 }, (_, i) => 65 + Math.sin(i * 0.4) * 12 + Math.random() * 8);
+      const latencySeries = Array.from({ length: 36 }, (_, i) => 28 + Math.cos(i * 0.35) * 6 + Math.random() * 5);
+
+      const telemetryCanvas = document.getElementById('telemetry-chart-canvas');
+      const telemetryWrap = document.getElementById('telemetry-canvas-wrap');
+      const telemetryLogBox = document.getElementById('live-telemetry-logs');
+
+      function renderTelemetryMode(modeKey) {
+        currentTelemetryMode = modeKey;
+        const data = telemetryModes[modeKey];
+        if (!data) return;
+
+        document.getElementById('chart-title').textContent = data.title;
+        data.kpis.forEach((k, idx) => {
+          const n = idx + 1;
+          document.getElementById(`kpi-${n}-label`).textContent = k.label;
+          document.getElementById(`kpi-${n}-val`).textContent = k.val;
+          document.getElementById(`kpi-${n}-delta`).textContent = k.delta;
+        });
+
+        if (telemetryLogBox) {
+          telemetryLogBox.innerHTML = data.logs.map(line => {
+            const ts = new Date().toISOString().split('T')[1].slice(0, 8);
+            return `<div class="leading-relaxed"><span class="text-cyan-400">[${ts}]</span> <span>${line}</span></div>`;
+          }).join('');
+        }
+      }
+
+      document.querySelectorAll('.telemetry-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.telemetry-tab').forEach(t => {
+            t.classList.remove('active', 'bg-cyan-400', 'text-obsidian-950');
+            t.classList.add('text-slate-300');
+          });
+          tab.classList.add('active', 'bg-cyan-400', 'text-obsidian-950');
+          tab.classList.remove('text-slate-300');
+          renderTelemetryMode(tab.getAttribute('data-telemetry-mode'));
+        });
+      });
+
+      function drawTelemetryChart() {
+        if (!telemetryCanvas || !telemetryWrap) return;
+        const rect = telemetryWrap.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = rect.width;
+        const h = rect.height;
+        telemetryCanvas.width = w * dpr;
+        telemetryCanvas.height = h * dpr;
+        const ctx = telemetryCanvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        ctx.clearRect(0, 0, w, h);
+
+        // Horizontal Grid Lines
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.06)';
+        ctx.lineWidth = 1;
+        for (let i = 1; i <= 4; i++) {
+          const y = (h / 5) * i;
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(w, y);
+          ctx.stroke();
+        }
+
+        // Draw Throughput Area Line (Cyan)
+        const stepX = w / (throughputSeries.length - 1);
+        ctx.beginPath();
+        throughputSeries.forEach((val, i) => {
+          const x = i * stepX;
+          const y = h - (val / 100) * (h - 20) - 10;
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.strokeStyle = '#00F5D4';
+        ctx.lineWidth = 2.4;
+        ctx.stroke();
+
+        // Gradient Fill under Throughput
+        ctx.lineTo(w, h);
+        ctx.lineTo(0, h);
+        ctx.closePath();
+        const areaGrad = ctx.createLinearGradient(0, 0, 0, h);
+        areaGrad.addColorStop(0, 'rgba(0, 245, 212, 0.24)');
+        areaGrad.addColorStop(1, 'rgba(0, 245, 212, 0)');
+        ctx.fillStyle = areaGrad;
+        ctx.fill();
+
+        // Draw Latency Line (Indigo)
+        ctx.beginPath();
+        latencySeries.forEach((val, i) => {
+          const x = i * stepX;
+          const y = h - (val / 100) * (h - 20) - 10;
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.strokeStyle = '#818CF8';
+        ctx.lineWidth = 2;
+        ctx.setLineDash([4, 4]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
+      renderTelemetryMode('edge');
+      drawTelemetryChart();
+      window.addEventListener('resize', drawTelemetryChart);
+
+      // Live 1Hz Simulation Update
+      setInterval(() => {
+        const modeObj = telemetryModes[currentTelemetryMode];
+        const nextVal = Math.min(95, Math.max(40, modeObj.baseThroughput + (Math.random() - 0.48) * 14));
+        const nextLat = Math.min(50, Math.max(15, 26 + (Math.random() - 0.5) * 10));
+        throughputSeries.push(nextVal);
+        throughputSeries.shift();
+        latencySeries.push(nextLat);
+        latencySeries.shift();
+        drawTelemetryChart();
+
+        if (telemetryLogBox && modeObj.logs.length) {
+          const sample = modeObj.logs[Math.floor(Math.random() * modeObj.logs.length)];
+          const ts = new Date().toISOString().split('T')[1].slice(0, 8);
+          const row = document.createElement('div');
+          row.className = 'leading-relaxed';
+          row.innerHTML = `<span class="text-cyan-400">[${ts}]</span> <span>${sample}</span>`;
+          telemetryLogBox.prepend(row);
+          if (telemetryLogBox.children.length > 7) {
+            telemetryLogBox.lastElementChild.remove();
+          }
+        }
+      }, 1500);
+
+      /* ----------------------------------------------------------------------
+       * 7. COPY GIT CLONE & GITHUB DEPLOY COMMANDS (Uses execCommand fallback)
+       * -------------------------------------------------------------------- */
+      function copyTextToClipboard(text) {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = text;
+        tempInput.setAttribute('readonly', '');
+        tempInput.style.position = 'absolute';
+        tempInput.style.left = '-9999px';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        try {
+          document.execCommand('copy');
+          showToast('Copied to Clipboard', text, 'emerald');
+        } catch (err) {
+          showToast('Copy Ready', text, 'cyan');
+        }
+        document.body.removeChild(tempInput);
+      }
+
+      document.querySelectorAll('.copy-git-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const textToCopy = btn.getAttribute('data-copy');
+          if (textToCopy) copyTextToClipboard(textToCopy);
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+       * 8. INTERACTIVE TERMINAL / COMMAND SANDBOX
+       * -------------------------------------------------------------------- */
+      const terminalForm = document.getElementById('terminal-form');
+      const terminalInput = document.getElementById('terminal-input');
+      const terminalOutput = document.getElementById('terminal-output');
+
+      const cliCommands = {
+        'tony --help': [
+          '<span class="text-cyan-400 font-bold">TONY CLI v4.9.2 — Available Commands:</span>',
+          '  <span class="text-white">tony --status</span>     Display real-time global mesh & cluster health',
+          '  <span class="text-white">tony --deploy</span>     Simulate zero-downtime GitHub Pages & Edge rollout',
+          '  <span class="text-white">tony --benchmark</span>  Run live FP8 tensor & cold-start latency verification',
+          '  <span class="text-white">tony --pqc</span>        Verify ML-KEM-1024 post-quantum tunnel attestation',
+          '  <span class="text-white">clear</span>             Clear terminal buffer'
+        ],
+        'tony --status': [
+          '<span class="text-emerald-400">● SYSTEM STATUS: OPTIMAL (99.9994% SLA)</span>',
+          '  Global Edge PoPs : 312 / 312 Online (Anycast BGP)',
+          '  AI Compute Pool  : 14.8 ExaFLOPS FP8 Active',
+          '  Quantum Vaults   : 18 Regions Sealed (ML-KEM-1024)',
+          '  Median Latency   : 1.38 ms global p99'
+        ],
+        'tony --deploy': [
+          '<span class="text-cyan-400">→ Initializing TONY Static & Edge Deployment Pipeline...</span>',
+          '  [1/3] Validating single-file bundle integrity (index.html)... <span class="text-emerald-400">OK</span>',
+          '  [2/3] Signing artifact with Ed25519 + ML-DSA-65... <span class="text-emerald-400">VERIFIED</span>',
+          '  [3/3] Propagating across GitHub Pages CDN & 312 Edge PoPs... <span class="text-emerald-400">LIVE (0.42s)</span>',
+          '<span class="text-white font-semibold">✔ Deployment URL active: https://tony-sys.github.io/flagship/</span>'
+        ],
+        'tony --benchmark': [
+          '<span class="text-cyan-400">⚡ Executing TONY Micro-Benchmark Suite...</span>',
+          '  Tensor-X9 FP8 Throughput : <span class="text-emerald-400">18,412 tokens/sec</span>',
+          '  V8/Wasm Isolate Boot     : <span class="text-emerald-400">0.41 ms</span>',
+          '  eBPF Packet Filter Rate  : <span class="text-emerald-400">144.2 Mpps</span>'
+        ],
+        'tony --pqc': [
+          '<span class="text-emerald-400">🔒 Post-Quantum Cryptography Attestation Passed</span>',
+          '  Key Encapsulation : NIST FIPS 203 (ML-KEM-1024)',
+          '  Digital Signature : NIST FIPS 204 (ML-DSA-87)',
+          '  Session Forward Secrecy : Active'
+        ]
+      };
+
+      function executeCliCommand(rawCmd) {
+        const cmd = rawCmd.trim();
+        if (!cmd || !terminalOutput) return;
+
+        if (cmd.toLowerCase() === 'clear') {
+          terminalOutput.innerHTML = '<div class="text-slate-400">Terminal buffer cleared. Type <span class="text-white">tony --help</span> for commands.</div>';
+          return;
+        }
+
+        const promptLine = document.createElement('div');
+        promptLine.innerHTML = `<span class="text-cyan-400 font-bold">❯</span> <span class="text-white font-semibold">${cmd.replace(/</g, '&lt;')}</span>`;
+        terminalOutput.appendChild(promptLine);
+
+        const normalized = cmd.toLowerCase();
+        const responseLines = cliCommands[normalized] || [
+          `<span class="text-rose-400">Command not recognized:</span> "${cmd.replace(/</g, '&lt;')}"`,
+          'Type <span class="text-cyan-300">tony --help</span> to view supported commands.'
+        ];
+
+        responseLines.forEach(line => {
+          const div = document.createElement('div');
+          div.className = 'pl-4 text-slate-300 leading-relaxed';
+          div.innerHTML = line;
+          terminalOutput.appendChild(div);
+        });
+
+        terminalOutput.scrollTop = terminalOutput.scrollHeight;
+      }
+
+      if (terminalForm && terminalInput) {
+        terminalForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const val = terminalInput.value;
+          terminalInput.value = '';
+          executeCliCommand(val);
+        });
+      }
+
+      document.querySelectorAll('.quick-cmd-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const cmd = btn.getAttribute('data-cmd');
+          if (cmd) executeCliCommand(cmd);
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+       * 9. NEWSLETTER SUBSCRIPTION HANDLER
+       * -------------------------------------------------------------------- */
+      const newsletterForm = document.getElementById('newsletter-form');
+      if (newsletterForm) {
+        newsletterForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const emailInput = document.getElementById('newsletter-email');
+          const email = emailInput ? emailInput.value : '';
+          if (emailInput) emailInput.value = '';
+          showToast('Kernel Dispatch Subscribed', `Monthly architecture whitepapers queued for ${email}.`, 'emerald');
+        });
+      }
+
+    })();
+  </script>
 </body>
-
 </html>
